@@ -1,0 +1,492 @@
+
+Select priority structure:
+  1. Binary heap priority queue (recommended)
+  2. Leftist tree
+Choice: [OK] Using Leftist tree, capacity 100. Default fleet of 6 vehicles on duty.
+
+================================================================
+   EMERGENCY VEHICLE DISPATCH - CITY CONTROL CENTRE
+   Time D1 08:00 | Leftist tree | Pending 0/100 | Fleet 6
+================================================================
+   1. Register new emergency request
+   2. Dispatch highest-priority request
+   3. View next request (peek)
+   4. Display pending requests
+   5. Display dispatch history
+   6. Display vehicle fleet
+   7. Add vehicle to fleet
+   8. Advance simulation clock
+   9. Save data to file
+  10. Load data from file
+  11. Show severity scale and rules
+  12. Compare heap vs leftist tree (benchmark)
+  13. Load sample requests
+   0. Exit
+Enter choice: 
+--- Register new emergency request ---
+Request ID (1-15 chars: letters, digits, '-', '_'): Location (1-63 chars): Grid X coordinate (0-100 km): Grid Y coordinate (0-100 km):   Emergency categories:
+    1. Cardiac arrest / not breathing     [5-CRITICAL] needs Ambulance
+    2. Structure fire, persons trapped    [5-CRITICAL] needs Fire engine
+    3. Major road accident with injuries  [4-SEVERE  ] needs Ambulance
+    4. Hazardous material leak            [4-SEVERE  ] needs Fire engine
+    5. Severe bleeding / breathing diff.  [4-SEVERE  ] needs Ambulance
+    6. Building fire, nobody trapped      [3-SERIOUS ] needs Fire engine
+    7. Violent crime in progress          [3-SERIOUS ] needs Police car
+    8. Minor road accident, no injuries   [2-MODERATE] needs Police car
+    9. Small outdoor fire                 [2-MODERATE] needs Fire engine
+   10. Non-urgent medical / minor injury  [1-LOW     ] needs Ambulance
+   11. Animal rescue                      [1-LOW     ] needs Fire engine
+Emergency category number: [OK] Request queued (1/100 pending).
+  Assigned priority:
+    Request ID : R200
+    Location   : Ring Road Junction 5  (grid 30,60)
+    Category   : Severe bleeding / breathing diff.
+    Priority   : 4-SEVERE
+    Needs      : Ambulance
+    Received   : D1 08:00  (arrival #1)
+    Free Ambulance units right now: 2
+
+================================================================
+   EMERGENCY VEHICLE DISPATCH - CITY CONTROL CENTRE
+   Time D1 08:00 | Leftist tree | Pending 1/100 | Fleet 6
+================================================================
+   1. Register new emergency request
+   2. Dispatch highest-priority request
+   3. View next request (peek)
+   4. Display pending requests
+   5. Display dispatch history
+   6. Display vehicle fleet
+   7. Add vehicle to fleet
+   8. Advance simulation clock
+   9. Save data to file
+  10. Load data from file
+  11. Show severity scale and rules
+  12. Compare heap vs leftist tree (benchmark)
+  13. Load sample requests
+   0. Exit
+Enter choice: 
+--- Loading 8 sample requests ---
+[OK] 8 sample request(s) added. Pending: 9/100
+
+================================================================
+   EMERGENCY VEHICLE DISPATCH - CITY CONTROL CENTRE
+   Time D1 08:00 | Leftist tree | Pending 9/100 | Fleet 6
+================================================================
+   1. Register new emergency request
+   2. Dispatch highest-priority request
+   3. View next request (peek)
+   4. Display pending requests
+   5. Display dispatch history
+   6. Display vehicle fleet
+   7. Add vehicle to fleet
+   8. Advance simulation clock
+   9. Save data to file
+  10. Load data from file
+  11. Show severity scale and rules
+  12. Compare heap vs leftist tree (benchmark)
+  13. Load sample requests
+   0. Exit
+Enter choice: 
+------------------------ PENDING REQUESTS (9/100) in priority order at D1 08:00 ------------------------
+Rank ID           Priority             Needs        Category                           Location           (x,y)     Wait(min)
+1    R102         5-CRITICAL           Ambulance    Cardiac arrest / not breathing     City Hospital Road (25,18)   0
+2    R106         5-CRITICAL           Fire engine  Structure fire, persons trapped    Green Towers, Flat (55,45)   0
+3    R200         4-SEVERE             Ambulance    Severe bleeding / breathing diff.  Ring Road Junction (30,60)   0
+4    R105         4-SEVERE             Ambulance    Major road accident with injuries  Highway NH-48, km  (88,75)   0
+5    R108         4-SEVERE             Fire engine  Hazardous material leak            Industrial Area Ph (70,85)   0
+6    R103         3-SERIOUS            Fire engine  Building fire, nobody trapped      Old Market Lane    (45,58)   0
+7    R107         3-SERIOUS            Police car   Violent crime in progress          Station Square     (38,42)   0
+8    R101         2-MODERATE           Police car   Minor road accident, no injuries   MG Road, Sector 4  (62,30)   0
+9    R104         1-LOW                Fire engine  Animal rescue                      Riverside Park     (10,90)   0
+
+================================================================
+   EMERGENCY VEHICLE DISPATCH - CITY CONTROL CENTRE
+   Time D1 08:00 | Leftist tree | Pending 9/100 | Fleet 6
+================================================================
+   1. Register new emergency request
+   2. Dispatch highest-priority request
+   3. View next request (peek)
+   4. Display pending requests
+   5. Display dispatch history
+   6. Display vehicle fleet
+   7. Add vehicle to fleet
+   8. Advance simulation clock
+   9. Save data to file
+  10. Load data from file
+  11. Show severity scale and rules
+  12. Compare heap vs leftist tree (benchmark)
+  13. Load sample requests
+   0. Exit
+Enter choice: 
+--- Next request in the queue ---
+  Top of queue:
+    Request ID : R102
+    Location   : City Hospital Road  (grid 25,18)
+    Category   : Cardiac arrest / not breathing
+    Priority   : 5-CRITICAL
+    Needs      : Ambulance
+    Received   : D1 08:00  (arrival #3)
+    Would send : AMB-1, 7 km away
+
+================================================================
+   EMERGENCY VEHICLE DISPATCH - CITY CONTROL CENTRE
+   Time D1 08:00 | Leftist tree | Pending 9/100 | Fleet 6
+================================================================
+   1. Register new emergency request
+   2. Dispatch highest-priority request
+   3. View next request (peek)
+   4. Display pending requests
+   5. Display dispatch history
+   6. Display vehicle fleet
+   7. Add vehicle to fleet
+   8. Advance simulation clock
+   9. Save data to file
+  10. Load data from file
+  11. Show severity scale and rules
+  12. Compare heap vs leftist tree (benchmark)
+  13. Load sample requests
+   0. Exit
+Enter choice: 
+--- Dispatch highest-priority request ---
+  DISPATCHED:
+    Request ID : R102
+    Location   : City Hospital Road  (grid 25,18)
+    Category   : Cardiac arrest / not breathing
+    Priority   : 5-CRITICAL
+    Needs      : Ambulance
+    Received   : D1 08:00  (arrival #3)
+    Vehicle    : AMB-1 (Ambulance), nearest free unit, 7 km away
+    Arrives    : D1 08:07   back in service: D1 08:27
+  Remaining pending requests: 8
+
+================================================================
+   EMERGENCY VEHICLE DISPATCH - CITY CONTROL CENTRE
+   Time D1 08:00 | Leftist tree | Pending 8/100 | Fleet 6
+================================================================
+   1. Register new emergency request
+   2. Dispatch highest-priority request
+   3. View next request (peek)
+   4. Display pending requests
+   5. Display dispatch history
+   6. Display vehicle fleet
+   7. Add vehicle to fleet
+   8. Advance simulation clock
+   9. Save data to file
+  10. Load data from file
+  11. Show severity scale and rules
+  12. Compare heap vs leftist tree (benchmark)
+  13. Load sample requests
+   0. Exit
+Enter choice: 
+--- Dispatch highest-priority request ---
+  DISPATCHED:
+    Request ID : R106
+    Location   : Green Towers, Flat 7B  (grid 55,45)
+    Category   : Structure fire, persons trapped
+    Priority   : 5-CRITICAL
+    Needs      : Fire engine
+    Received   : D1 08:00  (arrival #7)
+    Vehicle    : FIRE-1 (Fire engine), nearest free unit, 10 km away
+    Arrives    : D1 08:10   back in service: D1 08:30
+  Remaining pending requests: 7
+
+================================================================
+   EMERGENCY VEHICLE DISPATCH - CITY CONTROL CENTRE
+   Time D1 08:00 | Leftist tree | Pending 7/100 | Fleet 6
+================================================================
+   1. Register new emergency request
+   2. Dispatch highest-priority request
+   3. View next request (peek)
+   4. Display pending requests
+   5. Display dispatch history
+   6. Display vehicle fleet
+   7. Add vehicle to fleet
+   8. Advance simulation clock
+   9. Save data to file
+  10. Load data from file
+  11. Show severity scale and rules
+  12. Compare heap vs leftist tree (benchmark)
+  13. Load sample requests
+   0. Exit
+Enter choice: 
+--- Dispatch highest-priority request ---
+  DISPATCHED:
+    Request ID : R200
+    Location   : Ring Road Junction 5  (grid 30,60)
+    Category   : Severe bleeding / breathing diff.
+    Priority   : 4-SEVERE
+    Needs      : Ambulance
+    Received   : D1 08:00  (arrival #1)
+    Vehicle    : AMB-2 (Ambulance), nearest free unit, 55 km away
+    Arrives    : D1 08:55   back in service: D1 09:15
+  Remaining pending requests: 6
+
+================================================================
+   EMERGENCY VEHICLE DISPATCH - CITY CONTROL CENTRE
+   Time D1 08:00 | Leftist tree | Pending 6/100 | Fleet 6
+================================================================
+   1. Register new emergency request
+   2. Dispatch highest-priority request
+   3. View next request (peek)
+   4. Display pending requests
+   5. Display dispatch history
+   6. Display vehicle fleet
+   7. Add vehicle to fleet
+   8. Advance simulation clock
+   9. Save data to file
+  10. Load data from file
+  11. Show severity scale and rules
+  12. Compare heap vs leftist tree (benchmark)
+  13. Load sample requests
+   0. Exit
+Enter choice: 
+--- Dispatch highest-priority request ---
+[WAITING] 1 higher-priority request(s) stay first in the queue - no free unit:
+    R105         4-SEVERE    needs Ambulance
+  DISPATCHED:
+    Request ID : R108
+    Location   : Industrial Area Phase 2  (grid 70,85)
+    Category   : Hazardous material leak
+    Priority   : 4-SEVERE
+    Needs      : Fire engine
+    Received   : D1 08:00  (arrival #9)
+    Vehicle    : FIRE-2 (Fire engine), nearest free unit, 60 km away
+    Arrives    : D1 09:00   back in service: D1 09:20
+  Remaining pending requests: 5
+
+================================================================
+   EMERGENCY VEHICLE DISPATCH - CITY CONTROL CENTRE
+   Time D1 08:00 | Leftist tree | Pending 5/100 | Fleet 6
+================================================================
+   1. Register new emergency request
+   2. Dispatch highest-priority request
+   3. View next request (peek)
+   4. Display pending requests
+   5. Display dispatch history
+   6. Display vehicle fleet
+   7. Add vehicle to fleet
+   8. Advance simulation clock
+   9. Save data to file
+  10. Load data from file
+  11. Show severity scale and rules
+  12. Compare heap vs leftist tree (benchmark)
+  13. Load sample requests
+   0. Exit
+Enter choice: 
+--- Dispatch highest-priority request ---
+[WAITING] 2 higher-priority request(s) stay first in the queue - no free unit:
+    R105         4-SEVERE    needs Ambulance
+    R103         3-SERIOUS   needs Fire engine
+  DISPATCHED:
+    Request ID : R107
+    Location   : Station Square  (grid 38,42)
+    Category   : Violent crime in progress
+    Priority   : 3-SERIOUS
+    Needs      : Police car
+    Received   : D1 08:00  (arrival #8)
+    Vehicle    : POL-2 (Police car), nearest free unit, 5 km away
+    Arrives    : D1 08:05   back in service: D1 08:25
+  Remaining pending requests: 4
+
+================================================================
+   EMERGENCY VEHICLE DISPATCH - CITY CONTROL CENTRE
+   Time D1 08:00 | Leftist tree | Pending 4/100 | Fleet 6
+================================================================
+   1. Register new emergency request
+   2. Dispatch highest-priority request
+   3. View next request (peek)
+   4. Display pending requests
+   5. Display dispatch history
+   6. Display vehicle fleet
+   7. Add vehicle to fleet
+   8. Advance simulation clock
+   9. Save data to file
+  10. Load data from file
+  11. Show severity scale and rules
+  12. Compare heap vs leftist tree (benchmark)
+  13. Load sample requests
+   0. Exit
+Enter choice: 
+------------------ VEHICLE FLEET (6/50) at D1 08:00 ------------------
+ID         Type         Status     Position   Current job
+AMB-1      Ambulance    BUSY       (20,20)    R102 at (25,18), free at D1 08:27
+AMB-2      Ambulance    BUSY       (75,70)    R200 at (30,60), free at D1 09:15
+FIRE-1     Fire engine  BUSY       (50,50)    R106 at (55,45), free at D1 08:30
+FIRE-2     Fire engine  BUSY       (15,80)    R108 at (70,85), free at D1 09:20
+POL-1      Police car   AVAILABLE  (70,25)    -
+POL-2      Police car   BUSY       (35,40)    R107 at (38,42), free at D1 08:25
+Available now: 0 ambulance(s), 0 fire engine(s), 1 police car(s)
+
+================================================================
+   EMERGENCY VEHICLE DISPATCH - CITY CONTROL CENTRE
+   Time D1 08:00 | Leftist tree | Pending 4/100 | Fleet 6
+================================================================
+   1. Register new emergency request
+   2. Dispatch highest-priority request
+   3. View next request (peek)
+   4. Display pending requests
+   5. Display dispatch history
+   6. Display vehicle fleet
+   7. Add vehicle to fleet
+   8. Advance simulation clock
+   9. Save data to file
+  10. Load data from file
+  11. Show severity scale and rules
+  12. Compare heap vs leftist tree (benchmark)
+  13. Load sample requests
+   0. Exit
+Enter choice: 
+Current simulated time: D1 08:00
+Advance the clock by how many minutes (1-1440)? 
+--- Clock advanced by 40 min. Time is now D1 08:40 ---
+  [FREE] AMB-1 finished job R102 at D1 08:27; available at (25,18).
+  [FREE] FIRE-1 finished job R106 at D1 08:30; available at (55,45).
+  [FREE] POL-2 finished job R107 at D1 08:25; available at (38,42).
+  [AGING] R101 has waited 40 min: priority 2-MODERATE -> 4-SEVERE
+  [AGING] R103 has waited 40 min: priority 3-SERIOUS -> 4-SEVERE
+  [AGING] R104 has waited 40 min: priority 1-LOW -> 3-SERIOUS
+
+================================================================
+   EMERGENCY VEHICLE DISPATCH - CITY CONTROL CENTRE
+   Time D1 08:40 | Leftist tree | Pending 4/100 | Fleet 6
+================================================================
+   1. Register new emergency request
+   2. Dispatch highest-priority request
+   3. View next request (peek)
+   4. Display pending requests
+   5. Display dispatch history
+   6. Display vehicle fleet
+   7. Add vehicle to fleet
+   8. Advance simulation clock
+   9. Save data to file
+  10. Load data from file
+  11. Show severity scale and rules
+  12. Compare heap vs leftist tree (benchmark)
+  13. Load sample requests
+   0. Exit
+Enter choice: 
+------------------------ PENDING REQUESTS (4/100) in priority order at D1 08:40 ------------------------
+Rank ID           Priority             Needs        Category                           Location           (x,y)     Wait(min)
+1    R101         4-SEVERE (aged)      Police car   Minor road accident, no injuries   MG Road, Sector 4  (62,30)   40
+2    R103         4-SEVERE (aged)      Fire engine  Building fire, nobody trapped      Old Market Lane    (45,58)   40
+3    R105         4-SEVERE             Ambulance    Major road accident with injuries  Highway NH-48, km  (88,75)   40
+4    R104         3-SERIOUS (aged)     Fire engine  Animal rescue                      Riverside Park     (10,90)   40
+
+================================================================
+   EMERGENCY VEHICLE DISPATCH - CITY CONTROL CENTRE
+   Time D1 08:40 | Leftist tree | Pending 4/100 | Fleet 6
+================================================================
+   1. Register new emergency request
+   2. Dispatch highest-priority request
+   3. View next request (peek)
+   4. Display pending requests
+   5. Display dispatch history
+   6. Display vehicle fleet
+   7. Add vehicle to fleet
+   8. Advance simulation clock
+   9. Save data to file
+  10. Load data from file
+  11. Show severity scale and rules
+  12. Compare heap vs leftist tree (benchmark)
+  13. Load sample requests
+   0. Exit
+Enter choice: 
+------------------------------------------ DISPATCH HISTORY (5) ------------------------------------------
+#    ID           Priority    Category                           Location           (x,y)     Received  Sent      Wait  Vehicle   Km
+1    R102         5-CRITICAL  Cardiac arrest / not breathing     City Hospital Road (25,18)   D1 08:00  D1 08:00  0     AMB-1     7
+2    R106         5-CRITICAL  Structure fire, persons trapped    Green Towers, Flat (55,45)   D1 08:00  D1 08:00  0     FIRE-1    10
+3    R200         4-SEVERE    Severe bleeding / breathing diff.  Ring Road Junction (30,60)   D1 08:00  D1 08:00  0     AMB-2     55
+4    R108         4-SEVERE    Hazardous material leak            Industrial Area Ph (70,85)   D1 08:00  D1 08:00  0     FIRE-2    60
+5    R107         3-SERIOUS   Violent crime in progress          Station Square     (38,42)   D1 08:00  D1 08:00  0     POL-2     5
+(Times are simulated: D<day> HH:MM. Wait is in minutes.)
+
+================================================================
+   EMERGENCY VEHICLE DISPATCH - CITY CONTROL CENTRE
+   Time D1 08:40 | Leftist tree | Pending 4/100 | Fleet 6
+================================================================
+   1. Register new emergency request
+   2. Dispatch highest-priority request
+   3. View next request (peek)
+   4. Display pending requests
+   5. Display dispatch history
+   6. Display vehicle fleet
+   7. Add vehicle to fleet
+   8. Advance simulation clock
+   9. Save data to file
+  10. Load data from file
+  11. Show severity scale and rules
+  12. Compare heap vs leftist tree (benchmark)
+  13. Load sample requests
+   0. Exit
+Enter choice: 
+--- Save data ---
+File name [dispatch_data.txt]: [OK] Saved 6 vehicle(s), 4 pending and 5 dispatched request(s) to 'tests/saved_state.txt'.
+
+================================================================
+   EMERGENCY VEHICLE DISPATCH - CITY CONTROL CENTRE
+   Time D1 08:40 | Leftist tree | Pending 4/100 | Fleet 6
+================================================================
+   1. Register new emergency request
+   2. Dispatch highest-priority request
+   3. View next request (peek)
+   4. Display pending requests
+   5. Display dispatch history
+   6. Display vehicle fleet
+   7. Add vehicle to fleet
+   8. Advance simulation clock
+   9. Save data to file
+  10. Load data from file
+  11. Show severity scale and rules
+  12. Compare heap vs leftist tree (benchmark)
+  13. Load sample requests
+   0. Exit
+Enter choice: 
+--- Load data ---
+File name [dispatch_data.txt]: [OK] Loaded 6 vehicle(s), 4 pending and 5 dispatched request(s) from 'tests/saved_state.txt'.
+
+================================================================
+   EMERGENCY VEHICLE DISPATCH - CITY CONTROL CENTRE
+   Time D1 08:40 | Leftist tree | Pending 4/100 | Fleet 6
+================================================================
+   1. Register new emergency request
+   2. Dispatch highest-priority request
+   3. View next request (peek)
+   4. Display pending requests
+   5. Display dispatch history
+   6. Display vehicle fleet
+   7. Add vehicle to fleet
+   8. Advance simulation clock
+   9. Save data to file
+  10. Load data from file
+  11. Show severity scale and rules
+  12. Compare heap vs leftist tree (benchmark)
+  13. Load sample requests
+   0. Exit
+Enter choice: 
+------------------------ PENDING REQUESTS (4/100) in priority order at D1 08:40 ------------------------
+Rank ID           Priority             Needs        Category                           Location           (x,y)     Wait(min)
+1    R101         4-SEVERE (aged)      Police car   Minor road accident, no injuries   MG Road, Sector 4  (62,30)   40
+2    R103         4-SEVERE (aged)      Fire engine  Building fire, nobody trapped      Old Market Lane    (45,58)   40
+3    R105         4-SEVERE             Ambulance    Major road accident with injuries  Highway NH-48, km  (88,75)   40
+4    R104         3-SERIOUS (aged)     Fire engine  Animal rescue                      Riverside Park     (10,90)   40
+
+================================================================
+   EMERGENCY VEHICLE DISPATCH - CITY CONTROL CENTRE
+   Time D1 08:40 | Leftist tree | Pending 4/100 | Fleet 6
+================================================================
+   1. Register new emergency request
+   2. Dispatch highest-priority request
+   3. View next request (peek)
+   4. Display pending requests
+   5. Display dispatch history
+   6. Display vehicle fleet
+   7. Add vehicle to fleet
+   8. Advance simulation clock
+   9. Save data to file
+  10. Load data from file
+  11. Show severity scale and rules
+  12. Compare heap vs leftist tree (benchmark)
+  13. Load sample requests
+   0. Exit
+Enter choice: Shutting down: 4 request(s) pending, 5 dispatched. (Unsaved changes are lost.)
+All memory released. Goodbye.

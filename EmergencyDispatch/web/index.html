@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emergency dispatch console</title>
+<meta name="claude:search" content="An emergency vehicle dispatch website for a city control centre. Operators register requests on a city grid map, dispatch the nearest free ambulance, fire engine or police car by severity, and watch a live simulated clock free vehicles and age waiting requests, and save or load the state as text. Red and white control-room design with fleet, pending queue and dispatch history.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121212);--ink:light-dark(#151515,#f1f1f1);--muted:light-dark(#5a5a5a,#a9a9a9);
+--panel:light-dark(#f4f1ee,#1c1c1c);--line:light-dark(#ddd6cf,#333);--grid:light-dark(#e6e0da,#2a2a2a);
+--red:light-dark(#d7261e,#c4221b);--hi:#ffd400;--hiInk:#151515;--blue:#2f6fd0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:700}
+h2{font-size:clamp(28px,3vw,36px);font-weight:700}
+h3{font-size:24px;font-weight:700}
+p{margin:0}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+button,input,select,textarea{font:inherit;font-size:16px}
+button{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;font-weight:600}
+button:hover{background:var(--panel)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+input,select,textarea{min-height:46px;width:100%;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--ink)}
+textarea{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;min-height:190px;resize:vertical}
+label{display:block;font-weight:600;font-size:15px;margin:12px 0 4px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.hint{font-size:14px;color:var(--muted);margin-top:4px}
+.err-t{color:var(--red);font-size:15px;font-weight:600;margin-top:8px}
+.err-t:empty{display:none}
+
+nav{position:sticky;top:0;z-index:5;background:var(--red);color:#fff}
+nav .in{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;min-height:60px;padding-block:8px}
+.brand{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:24px;display:flex;align-items:center;gap:10px;margin-right:auto}
+nav a{color:#fff;text-decoration:none;font-weight:600;padding:8px 2px;border-bottom:2px solid transparent}
+nav a:hover{border-bottom-color:#fff}
+.clock{font-family:"Barlow Condensed",sans-serif;font-size:22px;font-weight:700;background:rgba(0,0,0,.22);border-radius:8px;padding:2px 12px}
+
+.hero{background:var(--red);color:#fff;padding-top:8px}
+.hero p.sub{opacity:.92;margin-top:8px;max-width:64ch}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:22px}
+@media(max-width:900px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{background:rgba(0,0,0,.2);border-radius:14px;padding:12px 16px}
+.stat b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:38px;line-height:1.05}
+.stat span{font-size:15px;opacity:.92}
+
+.main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}}
+.next{background:var(--ink);color:var(--bg);border-radius:18px;padding:22px}
+.next .lab{font-size:15px;opacity:.75}
+.next .big{font-size:clamp(42px,6vw,60px);font-weight:700;margin:6px 0 8px;overflow-wrap:anywhere}
+.next dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:12px 0 0}
+.next dt{opacity:.7}.next dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+.go{width:100%;min-height:60px;margin-top:18px;background:var(--hi);color:var(--hiInk);border:0;font-size:22px;font-family:"Barlow Condensed",sans-serif;font-weight:700}
+.go:hover{background:#ffe14d}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
+.row button{flex:1 1 auto}
+.clockrow{background:var(--panel);border-radius:14px;padding:12px 14px;margin-top:12px}
+.clockrow .row{margin-top:8px}
+.seg2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
+.seg2 button{border-color:var(--line);padding:0 8px}
+.seg2 button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.status{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--panel);font-weight:500}
+.status.err{background:var(--red);color:#fff}
+.status.warn{background:#f06a1d;color:#fff}
+.status p+p{margin-top:4px}
+.card{background:var(--panel);border-radius:18px;padding:22px}
+.prio{margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.submit{margin-top:16px;width:100%;min-height:52px;background:var(--ink);color:var(--bg);font-size:17px}
+.submit:hover{background:var(--ink);opacity:.88}
+
+.chip{display:inline-block;border-radius:999px;padding:2px 11px;font-size:14px;font-weight:600;white-space:nowrap}
+.tag{display:inline-block;margin-left:6px;font-size:13px;font-weight:600;color:var(--muted)}
+.sechead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 20px;margin-bottom:14px}
+.sechead input{max-width:280px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{min-height:40px;padding:0 14px;border-color:var(--line);font-size:15px}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:600;color:var(--muted);border-bottom:2px solid var(--ink);padding:8px}
+td{border-bottom:1px solid var(--line);padding:9px 8px;vertical-align:middle}
+tr.first td{background:color-mix(in srgb,var(--hi) 28%,transparent)}
+td.id{font-weight:600}
+td .x{min-height:36px;padding:0 12px;font-size:14px;border-color:var(--line)}
+.none{color:var(--muted);padding:22px;background:var(--panel);border-radius:14px;text-align:center}
+
+.mapwrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:960px){.mapwrap{grid-template-columns:minmax(0,1fr)}}
+#map{background:var(--panel);border-radius:18px;padding:12px}
+#map svg{display:block;margin:0 auto;cursor:crosshair;touch-action:manipulation}
+#map text{font-family:Barlow,sans-serif;font-weight:600}
+.vstat{font-weight:600}.vstat.busy{color:#f06a1d}
+.addv{margin-top:18px}
+.addv .four{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.3fr) minmax(0,.7fr) minmax(0,.7fr);gap:10px;align-items:end}
+@media(max-width:560px){.addv .four{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.addv label{margin-top:0}
+
+.alt{background:var(--panel)}
+.datawrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media(max-width:860px){.datawrap{grid-template-columns:minmax(0,1fr)}}
+.scale{display:grid;gap:10px;margin-top:16px}
+.srow{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center;background:var(--bg);border-radius:12px;padding:14px 18px}
+.srow .chip{font-size:16px;padding:4px 14px}
+.srow p{font-weight:600}.srow span{color:var(--muted);font-size:15px}
+@media(max-width:560px){.srow{grid-template-columns:minmax(0,1fr)}}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+@media(max-width:860px){.rules{grid-template-columns:minmax(0,1fr)}}
+.rules div{background:var(--bg);border-radius:14px;padding:16px}
+.rules h3{font-size:22px;margin-bottom:6px}
+
+footer{background:var(--ink);color:var(--bg)}
+footer .in{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between}
+footer p{max-width:70ch;opacity:.85}
+dialog{border:0;border-radius:16px;padding:24px;max-width:420px;width:calc(100% - 32px);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog .row{justify-content:flex-end}
+.danger{background:var(--red);border-color:var(--red);color:#fff}
+.danger:hover{background:var(--red);opacity:.9}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--muted);font-weight:500}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<nav>
+  <div class="in">
+    <div class="brand">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="3" width="24" height="24" rx="6" fill="#fff"/><rect x="12.5" y="7" width="5" height="16" rx="1" fill="#d7261e"/><rect x="7" y="12.5" width="16" height="5" rx="1" fill="#d7261e"/></svg>
+      City Dispatch
+    </div>
+    <a href="#console">Console</a>
+    <a href="#city">Map &amp; fleet</a>
+    <a href="#pending">Pending</a>
+    <a href="#history">History</a>
+    <a href="#data">Save / load</a>
+    <a href="#rules">Rules</a>
+    <span class="clock" id="clock" title="Simulated time"></span>
+  </div>
+</nav>
+
+<header class="band hero">
+  <div class="in">
+    <h1>Emergency dispatch console</h1>
+    <p class="sub">The highest-priority request that has a suitable free vehicle is served, using the nearest unit. Requests that wait too long gain priority.</p>
+    <div class="stats">
+      <div class="stat"><b id="sPend">0</b><span id="sCap">pending</span></div>
+      <div class="stat"><b id="sCrit">0</b><span>critical waiting</span></div>
+      <div class="stat"><b id="sFree">0</b><span>vehicles free</span></div>
+      <div class="stat"><b id="sDone">0</b><span>dispatched</span></div>
+      <div class="stat"><b id="sWait">—</b><span>average wait</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="console">
+  <div class="in main">
+    <div>
+      <div class="next" aria-live="polite">
+        <div class="lab">Top of the queue</div>
+        <div class="big" id="nId">—</div>
+        <div id="nChip"></div>
+        <dl id="nInfo"></dl>
+        <button class="go" id="go" type="button">Dispatch vehicle</button>
+      </div>
+      <div class="clockrow">
+        <div class="row" style="margin-top:0;justify-content:space-between"><b>Simulated clock</b><span class="hint" id="spdTxt" style="margin:0"></span></div>
+        <div class="seg2" role="group" aria-label="Clock speed">
+          <button type="button" data-spd="0">Pause</button>
+          <button type="button" data-spd="1">Live 1×</button>
+          <button type="button" data-spd="10">10×</button>
+          <button type="button" data-spd="60">60×</button>
+        </div>
+        <div class="row">
+          <button type="button" data-adv="5">Skip +5 min</button>
+          <button type="button" data-adv="15">Skip +15 min</button>
+          <button type="button" data-adv="60">Skip +1 hour</button>
+        </div>
+      </div>
+      <div class="row">
+        <button id="undo" type="button">Undo last action</button>
+        <button id="samp" type="button">Load sample requests</button>
+      </div>
+      <div class="status" id="status" role="status"></div>
+    </div>
+
+    <form class="card" id="f" novalidate>
+      <h3>Register emergency request</h3>
+      <label for="rid">Request ID</label>
+      <input id="rid" maxlength="40" autocomplete="off" placeholder="e.g. R210">
+      <div class="hint">1–15 characters: letters, digits, - or _</div>
+      <label for="loc">Location</label>
+      <input id="loc" maxlength="80" autocomplete="off" placeholder="e.g. Lake View Road, Block C">
+      <div class="two">
+        <div><label for="gx">Grid X (0–100 km)</label><input id="gx" type="number" min="0" max="100" inputmode="numeric"></div>
+        <div><label for="gy">Grid Y (0–100 km)</label><input id="gy" type="number" min="0" max="100" inputmode="numeric"></div>
+      </div>
+      <div class="hint">Or click a point on the city map below.</div>
+      <label for="cat">Emergency category</label>
+      <select id="cat"></select>
+      <div class="prio">Assigned priority: <span id="catChip"></span> <span class="hint" id="catVeh" style="margin:0"></span></div>
+      <div class="err-t" id="fErr" role="alert"></div>
+      <button class="submit" type="submit">Add to queue</button>
+      <div class="hint" id="capHint" style="margin-top:10px"></div>
+    </form>
+  </div>
+</section>
+
+<section class="band" id="city" style="padding-top:0">
+  <div class="in">
+    <div class="sechead"><div><h2>City map &amp; fleet</h2><p class="hint">100 × 100 km grid, (0,0) at top left. Circles are pending requests and squares are vehicles. Dashed lines show vehicles on a job.</p></div></div>
+    <div class="mapwrap">
+      <div id="map"></div>
+      <div>
+        <div id="fleet"></div>
+        <form class="addv card" id="vf" novalidate>
+          <h3>Add vehicle</h3>
+          <div class="four" style="margin-top:10px">
+            <div><label for="vid">Vehicle ID</label><input id="vid" maxlength="40" placeholder="e.g. AMB-3" autocomplete="off"></div>
+            <div><label for="vtype">Type</label><select id="vtype"><option value="1">Ambulance</option><option value="2">Fire engine</option><option value="3">Police car</option></select></div>
+            <div><label for="vx">X</label><input id="vx" type="number" min="0" max="100" value="50"></div>
+            <div><label for="vy">Y</label><input id="vy" type="number" min="0" max="100" value="50"></div>
+          </div>
+          <div class="err-t" id="vErr" role="alert"></div>
+          <button class="submit" type="submit">Add to fleet</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="pending" style="padding-top:0">
+  <div class="in">
+    <div class="sechead">
+      <div><h2>Pending requests</h2><p class="hint">In priority order. The highlighted row is at the top of the queue.</p></div>
+      <div class="filters" id="fl"></div>
+    </div>
+    <div class="scroll" id="pend"></div>
+  </div>
+</section>
+
+<section class="band" id="history" style="padding-top:0">
+  <div class="in">
+    <div class="sechead">
+      <div><h2>Dispatch history</h2><p class="hint">Oldest dispatch first.</p></div>
+      <input id="q" type="search" placeholder="Search ID, location, vehicle" aria-label="Search dispatch history">
+    </div>
+    <div class="scroll" id="hist"></div>
+  </div>
+</section>
+
+<section class="band alt" id="data">
+  <div class="in">
+    <h2>Save and load</h2>
+    <p class="hint" style="font-size:16px;margin-top:6px;max-width:75ch">Your work is kept in this browser automatically. To keep a copy or move it to the C program, copy the saved data into <b>dispatch_data.txt</b> and load it with menu option 10. A file saved by the C program can be pasted here.</p>
+    <div class="datawrap" style="margin-top:18px">
+      <div>
+        <h3>Save</h3>
+        <textarea id="exp" readonly aria-label="Saved data" style="margin-top:8px"></textarea>
+        <div class="row"><button id="copy" type="button">Copy saved data</button></div>
+      </div>
+      <div>
+        <h3>Load</h3>
+        <textarea id="imp" aria-label="Data to load" placeholder="Paste saved data here, starting with EVDMS 1" style="margin-top:8px"></textarea>
+        <div class="err-t" id="iErr" role="alert"></div>
+        <div class="row"><button id="load" type="button">Load data</button><button id="reset" type="button" class="danger">Start a new shift</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="rules">
+  <div class="in">
+    <h2>Severity scale and rules</h2>
+    <p class="hint" style="font-size:16px;margin-top:6px">Operators choose only the category. The system assigns the severity and the vehicle type.</p>
+    <div class="scale" id="scaleRows"></div>
+    <div class="rules">
+      <div><h3>Priority</h3><p>A higher priority is served first. When priorities are equal, the earlier arrival is served first.</p></div>
+      <div><h3>Aging</h3><p>Every 15 minutes of waiting adds 1 to the priority, up to Severe. Aging can never make a request Critical, so life-threatening calls always come first.</p></div>
+      <div><h3>Vehicles</h3><p>The nearest free vehicle of the required type is sent, by city-block distance. Vehicles drive 1 km per minute, spend 20 minutes on scene and are then free at the incident location.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="in">
+    <p><b>City Dispatch</b> · Emergency Vehicle Dispatch Management System</p>
+    <p>In a real emergency, call your local emergency number (112, 911 or 999, depending on your country).</p>
+  </div>
+</footer>
+
+<dialog id="dlg">
+  <h3 id="dT"></h3>
+  <p id="dB" style="margin-top:8px"></p>
+  <div class="row"><button id="dNo" type="button">Keep</button><button id="dYes" class="danger" type="button"></button></div>
+</dialog>
+
+<script>
+{
+const CAP=50,FLEET_MAX=50,AGE=15,AGE_CAP=4,ON_SCENE=20,KEY='city-dispatch-v3';
+const CATS=[
+ [1,'Cardiac arrest / not breathing',5,1],[2,'Structure fire, persons trapped',5,2],
+ [3,'Major road accident with injuries',4,1],[4,'Hazardous material leak',4,2],[5,'Severe bleeding / breathing difficulty',4,1],
+ [6,'Building fire, nobody trapped',3,2],[7,'Violent crime in progress',3,3],
+ [8,'Minor road accident, no injuries',2,3],[9,'Small outdoor fire',2,2],
+ [10,'Non-urgent medical / minor injury',1,1],[11,'Animal rescue',1,2]];
+const VT={1:['Ambulance','A','#ffffff','#d7261e'],2:['Fire engine','F','#d7261e','#ffffff'],3:['Police car','P','#2f6fd0','#ffffff']};
+const SEV={5:['Critical','#d7261e','#fff','Immediate threat to life; respond at once'],
+ 4:['Severe','#f06a1d','#fff','Serious threat to life or health; respond urgently'],
+ 3:['Serious','#f2b400','#151515','Risk of escalation or injury; respond promptly'],
+ 2:['Moderate','#2f6fd0','#fff','Contained incident; respond after higher levels'],
+ 1:['Low','#8a8a8a','#fff','No immediate risk; respond when free']};
+const FLEET0=[['AMB-1',1,20,20],['AMB-2',1,75,70],['FIRE-1',2,50,50],['FIRE-2',2,15,80],['POL-1',3,70,25],['POL-2',3,35,40]];
+const SAMPLES=[['R101','MG Road, Sector 4',8,62,30],['R102','City Hospital Road',1,25,18],['R103','Old Market Lane',6,45,58],['R104','Riverside Park',11,10,90],
+ ['R105','Highway NH-48, km 12',3,88,75],['R106','Green Towers, Flat 7B',2,55,45],['R107','Station Square',7,38,42],['R108','Industrial Area Phase 2',4,70,85]];
+const SPEEDS={0:'Clock paused.',1:'Live: simulated time runs at real speed.',10:'10× faster: 1 real second = 10 simulated seconds.',60:'60× faster: 1 real second = 1 simulated minute.'};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const catName=c=>CATS[c-1][1], needs=c=>CATS[c-1][3];
+const chip=s=>`<span class="chip" style="background:${SEV[s][1]};color:${SEV[s][2]}">${s} · ${SEV[s][0]}</span>`;
+const dist=(a,b,c,d)=>Math.abs(a-c)+Math.abs(b-d);
+const p2=n=>String(n).padStart(2,'0');
+/* all times are simulated SECONDS since Day 1, 08:00 */
+const parts=s=>{const t=Math.floor(8*3600+s);return{d:Math.floor(t/86400)+1,h:Math.floor(t%86400/3600),m:Math.floor(t%3600/60),s:t%60}};
+const fmtClock=s=>{const p=parts(s);return `Day ${p.d}, ${p2(p.h)}:${p2(p.m)}:${p2(p.s)}`};
+const hhmm=s=>{const p=parts(s);return `${p2(p.h)}:${p2(p.m)}`};
+const dur=sec=>{const s=Math.max(0,Math.floor(sec));if(s<60)return s+' s';if(s<3600)return `${Math.floor(s/60)} min ${p2(s%60)} s`;return `${Math.floor(s/3600)} h ${p2(Math.floor(s%3600/60))} min`};
+
+/* priority rule + binary heap */
+const before=(a,b)=>a.pri!==b.pri?a.pri>b.pri:a.seq<b.seq;
+function push(h,x){h.push(x);let i=h.length-1;while(i>0){const p=(i-1)>>1;if(!before(h[i],h[p]))break;[h[i],h[p]]=[h[p],h[i]];i=p}}
+function down(h,i){for(;;){let c=2*i+1;if(c>=h.length)break;if(c+1<h.length&&before(h[c+1],h[c]))c++;if(!before(h[c],h[i]))break;[h[i],h[c]]=[h[c],h[i]];i=c}}
+function pop(h){const t=h[0],last=h.pop();if(h.length){h[0]=last;down(h,0)}return t}
+const heapify=h=>{for(let i=(h.length>>1)-1;i>=0;i--)down(h,i)};
+const effPri=(r,t)=>r.sev>=AGE_CAP||t<=r.rec?r.sev:Math.min(AGE_CAP,r.sev+Math.floor((t-r.rec)/60/AGE));
+
+let S,undo=[],filter=0,pick=null,dlgAct=null;
+const fresh=()=>({seq:1,t:0,speed:1,q:[],hist:[],fleet:FLEET0.map(([id,t,x,y])=>({id,t,x,y,busy:0,until:0,req:'',dx:0,dy:0})),msg:[]});
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{undo.push(JSON.stringify(S));if(undo.length>40)undo.shift()};
+const say=(k,t)=>{S.msg=[{k,t}]};
+const sayMore=(k,t)=>{S.msg.push({k,t})};
+const sorted=()=>S.q.slice().sort((a,b)=>before(a,b)?-1:1);
+const idRe=/^[A-Za-z0-9_-]{1,15}$/;
+function validId(id,what){const W=what[0].toUpperCase()+what.slice(1);if(!id)return`Please enter a ${what} ID.`;if(id.length>15)return`${W} ID is too long (maximum 15 characters).`;if(!idRe.test(id))return`${W} ID may contain only letters, digits, '-' and '_'.`;return null}
+function validLoc(l){if(!l||!l.trim())return'Please enter a location.';if(l.length>63)return'Location is too long (maximum 63 characters).';if(l.includes('|'))return"Location may not contain the '|' character.";if(/[\x00-\x1f]/.test(l))return'Location contains invalid characters.';return null}
+const coord=v=>/^\d+$/.test(String(v).trim())&&+v>=0&&+v<=100?+v:null;
+const reqExists=id=>S.q.some(r=>r.id===id)||S.hist.some(r=>r.id===id);
+function nearest(t,x,y){let b=null,bd=0;for(const v of S.fleet){if(v.t!==t||v.busy)continue;const d=dist(v.x,v.y,x,y);if(!b||d<bd){b=v;bd=d}}return b?[b,bd]:null}
+function add(id,loc,c,x,y){const r={id:id.toUpperCase(),loc,cat:c,sev:CATS[c-1][2],pri:CATS[c-1][2],x,y,seq:S.seq++,rec:S.t};push(S.q,r);return r}
+
+/* Move time to 'target': release finished vehicles and apply aging. Returns event lines. */
+function advanceTo(target){
+  const ev=[];
+  S.fleet.filter(v=>v.busy&&v.until<=target).sort((a,b)=>a.until-b.until).forEach(v=>{
+    ev.push(`${hhmm(v.until)} · ${v.id} finished ${v.req} and is free again at (${v.dx},${v.dy}).`);
+    v.busy=0;v.x=v.dx;v.y=v.dy;v.req=''});
+  S.t=target;
+  const aged=[];
+  S.q.forEach(r=>{const p=effPri(r,S.t);if(p!==r.pri){aged.push(`${r.id} ${r.pri}→${p}`);r.pri=p}});
+  if(aged.length){heapify(S.q);ev.push(`${hhmm(S.t)} · Priority raised after waiting: ${aged.join(', ')}.`)}
+  return ev;
+}
+
+function register(e){
+  e.preventDefault();
+  const id=$('rid').value.trim(),loc=$('loc').value.trim(),c=+$('cat').value,x=coord($('gx').value),y=coord($('gy').value);
+  let er=validId(id,'request')||validLoc(loc);
+  if(!er&&(x===null||y===null))er='Grid X and Y must be whole numbers from 0 to 100. You can also click the map.';
+  if(!er&&S.q.length>=CAP)er=`The queue is full (${CAP} pending). Dispatch a request first.`;
+  if(!er&&reqExists(id.toUpperCase()))er=`Request ID ${id.toUpperCase()} already exists. Use a unique ID.`;
+  if(er){$('fErr').textContent=er;return}
+  $('fErr').textContent='';save();
+  const r=add(id,loc,c,x,y),rank=sorted().findIndex(q=>q.id===r.id)+1,free=S.fleet.filter(v=>v.t===needs(c)&&!v.busy).length;
+  say('ok',`${hhmm(S.t)} · ${r.id} added as ${SEV[r.sev][0].toLowerCase()}, number ${rank} in the queue. ${free} ${VT[needs(c)][0].toLowerCase()}${free===1?'':'s'} free now.`);
+  ['rid','loc','gx','gy'].forEach(i=>$(i).value='');pick=null;$('rid').focus();render();
+}
+
+function dispatch(){
+  if(!S.q.length){say('warn','There are no pending requests to dispatch.');render();return}
+  save();const skipped=[];let r=null,hit=null;
+  while(S.q.length){const c=pop(S.q);hit=nearest(needs(c.cat),c.x,c.y);if(hit){r=c;break}skipped.push(c)}
+  skipped.forEach(c=>push(S.q,c));
+  S.msg=[];
+  if(!r){say('warn','No suitable vehicle is free for any pending request. Wait for a vehicle to finish, speed up the clock or add a vehicle.');render();return}
+  const [v,d]=hit;
+  v.busy=1;v.until=S.t+(d+ON_SCENE)*60;v.req=r.id;v.dx=r.x;v.dy=r.y;
+  r.sent=S.t;r.veh=v.id;r.km=d;S.hist.push(r);
+  sayMore('ok',`${hhmm(S.t)} · ${v.id} sent to ${r.id}, ${r.loc}: ${d} km, arrives ${hhmm(S.t+d*60)}, back in service ${hhmm(v.until)}.`);
+  if(skipped.length)sayMore('warn',`Still waiting for a free vehicle: ${skipped.map(s=>`${s.id} (needs ${VT[needs(s.cat)][0].toLowerCase()})`).join(', ')}. They stay at the front of the queue.`);
+  render();
+}
+
+function skip(min){
+  save();const ev=advanceTo(S.t+min*60);
+  S.msg=[{k:'ok',t:`Skipped ahead ${min} min to ${fmtClock(S.t)}.`},...ev.map(t=>({k:'ok',t}))];
+  if(!ev.length)sayMore('ok','No vehicles finished and no priorities changed.');
+  render();
+}
+
+function samples(){
+  save();let n=0;
+  SAMPLES.forEach(([id,l,c,x,y])=>{if(S.q.length<CAP&&!reqExists(id)){add(id,l,c,x,y);n++}});
+  if(!n){undo.pop();say('warn','The sample requests are already loaded.')}else say('ok',`${n} sample requests added.`);
+  render();
+}
+
+function addVehicle(e){
+  e.preventDefault();
+  const id=$('vid').value.trim().toUpperCase(),t=+$('vtype').value,x=coord($('vx').value),y=coord($('vy').value);
+  let er=validId(id,'vehicle');
+  if(!er&&S.fleet.some(v=>v.id===id))er=`Vehicle ${id} already exists.`;
+  if(!er&&(x===null||y===null))er='X and Y must be whole numbers from 0 to 100.';
+  if(!er&&S.fleet.length>=FLEET_MAX)er=`The fleet is full (${FLEET_MAX} vehicles).`;
+  if(er){$('vErr').textContent=er;return}
+  $('vErr').textContent='';save();S.fleet.push({id,t,x,y,busy:0,until:0,req:'',dx:0,dy:0});
+  say('ok',`${id} (${VT[t][0].toLowerCase()}) added at (${x},${y}).`);$('vid').value='';render();
+}
+
+function ask(title,body,yes,fn){$('dT').textContent=title;$('dB').textContent=body;$('dYes').textContent=yes;dlgAct=fn;$('dlg').showModal()}
+function cancelReq(id){
+  const r=S.q.find(x=>x.id===id);if(!r)return;
+  ask('Cancel request?',`${r.id} · ${catName(r.cat)} at ${r.loc} will be removed without sending a vehicle.`,'Cancel request',()=>{
+    save();S.q=S.q.filter(x=>x.id!==id);heapify(S.q);say('ok',`${id} was cancelled. Use Undo to restore it.`);render()});
+}
+
+/* ---------- save format shared with the C program (whole minutes) ---------- */
+const M=s=>Math.floor(s/60);
+function exportText(){
+  const L=['EVDMS 1',`CLOCK ${M(S.t)} ${S.seq}`];
+  S.fleet.forEach(v=>L.push(`VEHICLE ${v.id}|${v.t}|${v.x}|${v.y}|${v.busy?1:0}|${v.busy?Math.ceil(v.until/60):0}|${v.busy?v.req:'-'}|${v.dx}|${v.dy}`));
+  S.q.slice().sort((a,b)=>a.seq-b.seq).forEach(r=>L.push(`PENDING ${r.id}|${r.loc}|${r.cat}|${r.x}|${r.y}|${r.seq}|${M(r.rec)}`));
+  S.hist.forEach(r=>L.push(`HISTORY ${r.id}|${r.loc}|${r.cat}|${r.x}|${r.y}|${r.seq}|${M(r.rec)}|${M(r.sent)}|${r.veh}|${r.km}|${r.pri}`));
+  L.push('END');return L.join('\n')+'\n';
+}
+function importText(txt){
+  if(!txt.trim())return'Paste saved data first.';
+  const lines=txt.replace(/\r/g,'').split('\n');
+  const T={seq:1,t:0,speed:S.speed,q:[],hist:[],fleet:[],msg:[]};let clk=false,end=false,clock=0;
+  const int=(s,lo,hi)=>/^-?\d+$/.test(s)&&+s>=lo&&+s<=hi?+s:null;
+  const ids=new Set();
+  const req=f=>{
+    const id=(f[0]||'').toUpperCase();
+    if(validId(f[0],'request'))return'bad request ID';
+    if(validLoc(f[1]))return'bad location';
+    const c=int(f[2],1,11),x=int(f[3],0,100),y=int(f[4],0,100),seq=int(f[5],1,T.seq-1),rec=int(f[6],0,clock);
+    if(c===null)return'bad category';if(x===null||y===null)return'bad coordinates';
+    if(seq===null)return'bad arrival number';if(rec===null)return'bad received time';
+    if(ids.has(id))return'duplicate request ID';ids.add(id);
+    return{id,loc:f[1],cat:c,sev:CATS[c-1][2],pri:CATS[c-1][2],x,y,seq,rec:rec*60};
+  };
+  for(let i=0;i<lines.length;i++){
+    const L=lines[i],n=i+1,fail=m=>`Line ${n}: ${m}. Current data kept unchanged.`;
+    if(i===0){if(L.trim()!=='EVDMS 1')return fail('not dispatch data (the first line must be EVDMS 1)');continue}
+    if(!L.trim())continue;
+    if(end)return fail('data after END');
+    if(L.startsWith('CLOCK ')){const p=L.slice(6).trim().split(/\s+/);if(clk||p.length!==2||int(p[0],0,1e8)===null||int(p[1],1,1e9)===null)return fail('bad CLOCK record');clock=+p[0];T.t=clock*60;T.seq=+p[1];clk=true;continue}
+    if(L==='END'){end=true;continue}
+    if(!clk)return fail('CLOCK record must come first');
+    let m;
+    if((m=L.match(/^VEHICLE (.*)$/))){const f=m[1].split('|');if(f.length!==9)return fail('VEHICLE needs 9 fields');
+      const id=f[0].toUpperCase(),t=int(f[1],1,3),x=int(f[2],0,100),y=int(f[3],0,100),b=int(f[4],0,1),u=int(f[5],0,1e8),dx=int(f[7],0,100),dy=int(f[8],0,100);
+      if(validId(f[0],'vehicle'))return fail('bad vehicle ID');
+      if([t,x,y,b,u,dx,dy].includes(null))return fail('bad VEHICLE field');
+      if(T.fleet.some(v=>v.id===id))return fail('duplicate vehicle ID');
+      if(T.fleet.length>=FLEET_MAX)return fail('too many vehicles');
+      if(b&&validId(f[6],'request'))return fail('busy vehicle without a valid request ID');
+      T.fleet.push({id,t,x,y,busy:b,until:b?u*60:0,req:b?f[6].toUpperCase():'',dx:b?dx:0,dy:b?dy:0});continue}
+    if((m=L.match(/^PENDING (.*)$/))){const f=m[1].split('|');if(f.length!==7)return fail('PENDING needs 7 fields');
+      const r=req(f);if(typeof r==='string')return fail(r);if(T.q.length>=CAP)return fail('more pending requests than the queue capacity');
+      r.pri=effPri(r,T.t);T.q.push(r);continue}
+    if((m=L.match(/^HISTORY (.*)$/))){const f=m[1].split('|');if(f.length!==11)return fail('HISTORY needs 11 fields');
+      const r=req(f);if(typeof r==='string')return fail(r);
+      const sent=int(f[7],r.rec/60,clock),km=int(f[9],0,200),pri=int(f[10],1,5);
+      if(sent===null)return fail('bad dispatch time');if(validId(f[8],'vehicle'))return fail('bad vehicle ID');
+      if(km===null)return fail('bad distance');if(pri===null)return fail('bad priority');
+      Object.assign(r,{sent:sent*60,veh:f[8].toUpperCase(),km,pri});T.hist.push(r);continue}
+    return fail('unknown record type');
+  }
+  if(!end)return'The data is incomplete (missing END). Current data kept unchanged.';
+  heapify(T.q);save();S=T;
+  say('ok',`Loaded ${S.fleet.length} vehicles, ${S.q.length} pending and ${S.hist.length} dispatched requests. The clock continues from ${fmtClock(S.t)}.`);
+  return null;
+}
+
+/* ---------- rendering ---------- */
+function render(){
+  const q=sorted(),t=q[0],free=S.fleet.filter(v=>!v.busy).length;
+  $('sPend').textContent=q.length;$('sCap').textContent=`pending of ${CAP}`;
+  $('sCrit').textContent=q.filter(r=>r.pri===5).length;
+  $('sFree').textContent=`${free} / ${S.fleet.length}`;
+  $('sDone').textContent=S.hist.length;
+  $('sWait').textContent=S.hist.length?dur(S.hist.reduce((a,r)=>a+r.sent-r.rec,0)/S.hist.length):'—';
+  $('nId').textContent=t?t.id:'All clear';
+  $('nChip').innerHTML=t?chip(t.pri)+(t.pri!==t.sev?'<span class="tag" style="color:inherit;opacity:.8">raised by waiting</span>':''):'';
+  if(t){const h=nearest(needs(t.cat),t.x,t.y);
+    $('nInfo').innerHTML=`<dt>Category</dt><dd>${esc(catName(t.cat))}</dd><dt>Location</dt><dd>${esc(t.loc)} (${t.x},${t.y})</dd><dt>Waiting</dt><dd data-w="${t.rec}"></dd><dt>Will send</dt><dd>${h?`${esc(h[0].id)}, ${h[1]} km away`:`No ${VT[needs(t.cat)][0].toLowerCase()} free, so the next request that can be served goes first`}</dd>`}
+  else $('nInfo').innerHTML='<dt></dt><dd>No pending requests right now.</dd>';
+  $('go').disabled=!t;$('undo').disabled=!undo.length;
+  $('capHint').textContent=`${CAP-q.length} of ${CAP} queue places free.`;
+  const worst=S.msg.some(m=>m.k==='err')?'err':S.msg.length===1&&S.msg[0].k==='warn'?'warn':'';
+  $('status').className='status'+(worst?' '+worst:'');
+  $('status').innerHTML=S.msg.length?S.msg.map(m=>`<p>${esc(m.t)}</p>`).join(''):'<p>Ready.</p>';
+  document.querySelectorAll('[data-spd]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.spd===S.speed));
+  $('spdTxt').textContent=SPEEDS[S.speed];
+
+  $('fl').innerHTML=[0,5,4,3,2,1].map(s=>`<button type="button" data-f="${s}" aria-pressed="${filter===s}">${s?SEV[s][0]:'All'} (${s?q.filter(r=>r.pri===s).length:q.length})</button>`).join('');
+  const shown=q.map((r,i)=>[r,i]).filter(([r])=>!filter||r.pri===filter);
+  $('pend').innerHTML=!q.length?'<p class="none">No pending requests. New requests appear here in priority order.</p>'
+   :!shown.length?'<p class="none">No pending requests at this priority.</p>'
+   :`<table class="stack"><thead><tr><th>Rank</th><th>ID</th><th>Priority</th><th>Needs</th><th>Category</th><th>Location</th><th>Grid</th><th>Received</th><th>Waiting</th><th></th></tr></thead><tbody>${
+    shown.map(([r,i])=>`<tr${i?'':' class="first"'}><td>${i+1}</td><td class="id">${esc(r.id)}</td><td>${chip(r.pri)}${r.pri!==r.sev?`<span class="tag">was ${r.sev}</span>`:''}</td><td>${VT[needs(r.cat)][0]}</td><td>${esc(catName(r.cat))}</td><td>${esc(r.loc)}</td><td>(${r.x},${r.y})</td><td>${hhmm(r.rec)}</td><td data-w="${r.rec}"></td><td><button class="x" type="button" data-c="${esc(r.id)}">Cancel</button></td></tr>`).join('')}</tbody></table>`;
+
+  $('fleet').innerHTML=!S.fleet.length?'<p class="none">No vehicles. Add one below.</p>':`<table class="stack"><thead><tr><th>Vehicle</th><th>Type</th><th>Status</th><th>Position</th><th>Job</th><th>Free in</th></tr></thead><tbody>${
+    S.fleet.map(v=>`<tr><td class="id">${esc(v.id)}</td><td>${VT[v.t][0]}</td><td class="vstat${v.busy?' busy':''}">${v.busy?'On a job':'Available'}</td><td>(${v.x},${v.y})</td><td>${v.busy?`${esc(v.req)} at (${v.dx},${v.dy}), free at ${hhmm(v.until)}`:'—'}</td><td${v.busy?` data-u="${v.until}"`:''}>${v.busy?'':'—'}</td></tr>`).join('')}</tbody></table>`;
+
+  renderHist();drawMap();
+  const ex=exportText();if($('exp').value!==ex)$('exp').value=ex;
+  tickText();store();
+}
+/* cheap per-second update of every time-dependent text */
+function tickText(){
+  $('clock').textContent=fmtClock(S.t);
+  document.querySelectorAll('[data-w]').forEach(el=>{el.textContent=dur(S.t-+el.dataset.w)});
+  document.querySelectorAll('[data-u]').forEach(el=>{el.textContent=dur(+el.dataset.u-S.t)});
+}
+function renderHist(){
+  const s=$('q').value.trim().toLowerCase();
+  const h=S.hist.map((r,i)=>[r,i]).filter(([r])=>!s||(r.id+' '+r.loc+' '+catName(r.cat)+' '+r.veh).toLowerCase().includes(s));
+  $('hist').innerHTML=!S.hist.length?'<p class="none">No vehicles dispatched yet.</p>':!h.length?'<p class="none">No dispatches match your search.</p>'
+   :`<table class="stack"><thead><tr><th>#</th><th>ID</th><th>Priority</th><th>Category</th><th>Location</th><th>Received</th><th>Sent</th><th>Waited</th><th>Vehicle</th><th>Km</th></tr></thead><tbody>${
+    h.map(([r,i])=>`<tr><td>${i+1}</td><td class="id">${esc(r.id)}</td><td>${chip(r.pri)}</td><td>${esc(catName(r.cat))}</td><td>${esc(r.loc)}</td><td>${hhmm(r.rec)}</td><td>${hhmm(r.sent)}</td><td>${dur(r.sent-r.rec)}</td><td>${esc(r.veh)}</td><td>${r.km}</td></tr>`).join('')}</tbody></table>`;
+}
+function drawMap(){
+  const box=$('map'),W=Math.max(280,Math.min(box.clientWidth-24,700)),Mg=26,k=(W-2*Mg)/100,P=v=>Mg+v*k;
+  let g='';
+  for(let i=0;i<=100;i+=10){g+=`<line x1="${P(i)}" y1="${P(0)}" x2="${P(i)}" y2="${P(100)}" stroke="var(--grid)" stroke-width="${i%50?1:2}"/><line x1="${P(0)}" y1="${P(i)}" x2="${P(100)}" y2="${P(i)}" stroke="var(--grid)" stroke-width="${i%50?1:2}"/>`;
+    if(i%20===0)g+=`<text x="${P(i)}" y="${Mg-8}" text-anchor="middle" font-size="13" fill="var(--muted)">${i}</text><text x="${Mg-6}" y="${P(i)+4}" text-anchor="end" font-size="13" fill="var(--muted)">${i}</text>`}
+  S.fleet.filter(v=>v.busy).forEach(v=>{g+=`<line x1="${P(v.x)}" y1="${P(v.y)}" x2="${P(v.dx)}" y2="${P(v.dy)}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 4" opacity=".6"/>`});
+  const top=sorted()[0];
+  S.q.forEach(r=>{const s=SEV[r.pri];
+    if(top&&r.id===top.id)g+=`<circle cx="${P(r.x)}" cy="${P(r.y)}" r="15" fill="none" stroke="var(--hi)" stroke-width="4"/>`;
+    g+=`<g><title>${esc(r.id)} · ${esc(catName(r.cat))} · ${esc(r.loc)} (${r.x},${r.y})</title><circle cx="${P(r.x)}" cy="${P(r.y)}" r="10" fill="${s[1]}" stroke="var(--bg)" stroke-width="2"/><text x="${P(r.x)+14}" y="${P(r.y)+5}" font-size="13" fill="var(--ink)">${esc(r.id)}</text></g>`});
+  S.fleet.forEach(v=>{const c=VT[v.t],x=P(v.x),y=P(v.y);
+    g+=`<g opacity="${v.busy?.55:1}"><title>${esc(v.id)} · ${c[0]} · ${v.busy?'on a job':'available'} (${v.x},${v.y})</title><rect x="${x-11}" y="${y-11}" width="22" height="22" rx="5" fill="${c[2]}" stroke="${v.t===1?'#d7261e':'var(--bg)'}" stroke-width="2"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="13" fill="${c[3]}">${c[1]}</text><text x="${x}" y="${y+27}" text-anchor="middle" font-size="13" fill="var(--muted)">${esc(v.id)}</text></g>`});
+  if(pick)g+=`<circle cx="${P(pick[0])}" cy="${P(pick[1])}" r="9" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="3 3"/><text x="${P(pick[0])+13}" y="${P(pick[1])-8}" font-size="13" fill="var(--ink)">new (${pick[0]},${pick[1]})</text>`;
+  box.innerHTML=`<svg id="msvg" width="${W}" height="${W}" viewBox="0 0 ${W} ${W}" role="img" aria-label="City grid with ${S.q.length} pending requests and ${S.fleet.length} vehicles">${g}</svg>`;
+  $('msvg').addEventListener('click',e=>{const b=e.currentTarget.getBoundingClientRect();
+    const x=Math.round((e.clientX-b.left-Mg)/k),y=Math.round((e.clientY-b.top-Mg)/k);
+    if(x<0||x>100||y<0||y>100)return;pick=[x,y];$('gx').value=x;$('gy').value=y;$('fErr').textContent='';drawMap();});
+}
+
+/* ---------- live clock ---------- */
+let last=performance.now(),lastStore=0;
+function tick(){
+  const now=performance.now(),dt=(now-last)/1000;last=now;
+  if(!S||!S.speed)return;
+  const ev=advanceTo(S.t+dt*S.speed);
+  if(ev.length){
+    S.msg=[...ev.map(t=>({k:'ok',t})),...S.msg].slice(0,5);
+    render();
+  }else{
+    tickText();
+    if(now-lastStore>5000){store();lastStore=now}
+  }
+}
+function setSpeed(v){S.speed=v;last=performance.now();render()}
+
+/* ---------- static parts and events ---------- */
+$('cat').innerHTML=CATS.map(([c,n])=>`<option value="${c}">${n}</option>`).join('');
+const catInfo=()=>{const c=CATS[$('cat').value-1];$('catChip').innerHTML=chip(c[2]);$('catVeh').textContent=`· needs ${VT[c[3]][0].toLowerCase()}`};
+$('scaleRows').innerHTML=[5,4,3,2,1].map(s=>`<div class="srow"><div>${chip(s)}</div><div><p>${SEV[s][3]}</p><span>${CATS.filter(c=>c[2]===s).map(c=>`${c[1]} (${VT[c[3]][0].toLowerCase()})`).join(' · ')}</span></div></div>`).join('');
+
+$('f').addEventListener('submit',register);
+$('vf').addEventListener('submit',addVehicle);
+$('go').onclick=dispatch;
+$('samp').onclick=samples;
+document.querySelectorAll('[data-adv]').forEach(b=>b.onclick=()=>skip(+b.dataset.adv));
+document.querySelectorAll('[data-spd]').forEach(b=>b.onclick=()=>setSpeed(+b.dataset.spd));
+$('undo').onclick=()=>{if(!undo.length)return;const t=S.t,spd=S.speed;S=JSON.parse(undo.pop());S.speed=spd;if(t>S.t)advanceTo(t);say('ok','Last action undone. The clock keeps running from where it was.');render()};
+$('cat').addEventListener('change',catInfo);
+$('q').addEventListener('input',renderHist);
+$('fl').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){filter=+b.dataset.f;render()}});
+$('pend').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)cancelReq(b.dataset.c)});
+$('dYes').onclick=()=>{$('dlg').close();if(dlgAct)dlgAct();dlgAct=null};
+$('dNo').onclick=()=>{dlgAct=null;$('dlg').close()};
+['rid','loc','gx','gy'].forEach(i=>$(i).addEventListener('input',()=>{$('fErr').textContent=''}));
+$('copy').onclick=async()=>{const t=$('exp');try{await navigator.clipboard.writeText(t.value);$('copy').textContent='Copied'}catch(e){t.focus();t.select();$('copy').textContent='Selected, press Ctrl+C or Cmd+C'}setTimeout(()=>$('copy').textContent='Copy saved data',2500)};
+$('load').onclick=()=>{const er=importText($('imp').value);$('iErr').textContent=er||'';if(!er){$('imp').value='';render();location.hash='console'}};
+$('reset').onclick=()=>ask('Start a new shift?','All pending requests and history are cleared and the default fleet returns to its stations. You can still undo this.','Start new shift',()=>{save();const spd=S.speed;S=fresh();S.speed=spd;say('ok','New shift started at Day 1, 08:00:00.');render()});
+const ro=new ResizeObserver(()=>{if(S)drawMap()});ro.observe($('map'));
+document.addEventListener('visibilitychange',()=>{last=performance.now()});
+
+function start(d){
+  let saved=null;
+  if(d&&Array.isArray(d.fleet)&&'t' in d)saved=d;else{try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}}
+  if(saved&&Array.isArray(saved.q)&&Array.isArray(saved.hist)&&Array.isArray(saved.fleet)&&typeof saved.t==='number'){
+    S=saved;if(![0,1,10,60].includes(S.speed))S.speed=1;heapify(S.q);say('ok',`Welcome back. Your shift continues from ${fmtClock(S.t)}; the clock was paused while the page was closed.`)}
+  else{S=fresh();samples();dispatch();dispatch();S.msg=[{k:'ok',t:'Sample shift loaded: 8 requests, two already dispatched. The clock is running live. Use 10× or 60× to watch vehicles return and waiting requests gain priority.'}]}
+  undo=[];catInfo();render();last=performance.now();
+  setInterval(tick,1000);
+}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

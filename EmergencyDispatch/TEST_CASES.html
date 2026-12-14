@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Emergency Dispatch System – Test Cases</title>
+<style>
+  body { font-family: Calibri, "Segoe UI", Arial, sans-serif; color:#1a1a1a; background:#fff;
+         max-width: 1150px; margin: 32px auto; padding: 0 24px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color:#555; margin: 0 0 24px; font-size: 14px; }
+  section { margin-bottom: 36px; }
+  h2 { font-size: 17px; margin: 0 0 8px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+  th, td { border: 1px solid #9a9a9a; padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: #dfe6ee; font-weight: 600; }
+  tbody tr:nth-child(even) td { background: #f6f8fa; }
+  td.tc { font-weight: 600; white-space: nowrap; }
+  td.name { font-weight: 600; }
+  td.pass { color: #11703a; font-weight: 700; text-align: center; }
+  table:not(.summary) th:nth-child(1) { width: 44px; } table:not(.summary) th:nth-child(2) { width: 170px; }
+  table:not(.summary) th:nth-child(5) { width: 92px; } table:not(.summary) th:nth-child(6) { width: 56px; }
+  table.summary { width: 560px; } table.summary td:first-child { white-space: nowrap; }
+  table.summary td:not(:first-child), table.summary th:not(:first-child) { text-align: center; }
+  tr.total td { font-weight: 700; background: #dfe6ee !important; }
+  .note { font-size: 13px; color:#444; max-width: 560px; }
+  @media print { section { break-inside: avoid; } }
+</style></head><body>
+<h1>Emergency Vehicle Dispatch System – Test Cases</h1>
+<p class="sub">Each test was run with both priority structures (binary heap and leftist tree).</p>
+<section><h2>Table A. Normal (functional) test cases</h2><table>
+<thead><tr><th>TC</th><th>Test case</th><th>Input</th><th>Expected result</th><th>Actual result</th><th>Status</th></tr></thead><tbody>
+<tr><td class="tc">T01</td><td class="name">Register a valid request</td><td>ID=R200, &quot;Ring Road Junction 5&quot;, category 5 (Severe medical), grid (30,60)</td><td>[OK] Request queued (1/100 pending)</td><td>As expected</td><td class="pass">PASS</td></tr>
+<tr><td class="tc">T02</td><td class="name">Highest priority dispatched first</td><td>8 sample requests + R200, then Dispatch</td><td>R102 (Cardiac arrest, 5-CRITICAL) dispatched first</td><td>As expected</td><td class="pass">PASS</td></tr>
+<tr><td class="tc">T03</td><td class="name">Equal priority → first come, first served</td><td>Requests B, D, C, A, E with mixed severities; 50 requests of equal severity</td><td>Order B, D, C, A, E (severity, then arrival); equal-severity requests leave in arrival order 1…50</td><td>As expected</td><td class="pass">PASS</td></tr>
+<tr><td class="tc">T04</td><td class="name">Correct vehicle type assigned</td><td>Cardiac arrest / Structure fire / Violent crime</td><td>Ambulance / Fire engine / Police car</td><td>As expected</td><td class="pass">PASS</td></tr>
+<tr><td class="tc">T05</td><td class="name">Nearest free vehicle chosen</td><td>Two ambulances at different distances</td><td>Nearest one (AMB-2, 15 km) chosen</td><td>As expected</td><td class="pass">PASS</td></tr>
+<tr><td class="tc">T06</td><td class="name">Busy vehicle skipped</td><td>Nearest ambulance already busy</td><td>Next-nearest free ambulance (AMB-1) used</td><td>As expected</td><td class="pass">PASS</td></tr>
+<tr><td class="tc">T07</td><td class="name">Request waits if no free unit</td><td>Dispatch when the required vehicle type is busy</td><td>[WAITING] … stay first in the queue – no free unit; request keeps its place</td><td>As expected</td><td class="pass">PASS</td></tr>
+<tr><td class="tc">T08</td><td class="name">Peek does not remove</td><td>View next request (menu 3)</td><td>Top request shown; queue size unchanged</td><td>As expected</td><td class="pass">PASS</td></tr>
+<tr><td class="tc">T09</td><td class="name">Aging raises priority</td><td>LOW request waits 15 / 45 min; clock advanced 40 min</td><td>Priority 1→2 / 1→4; [AGING] R104 … 1-LOW → 3-SERIOUS</td><td>As expected</td><td class="pass">PASS</td></tr>
+<tr><td class="tc">T10</td><td class="name">Vehicle released after job</td><td>Clock reaches arrival time + 20 min on scene</td><td>Vehicle becomes AVAILABLE at the incident location</td><td>As expected</td><td class="pass">PASS</td></tr>
+<tr><td class="tc">T11</td><td class="name">Dispatch history recorded</td><td>5 dispatches, then Display history</td><td>All 5 listed in dispatch order</td><td>As expected</td><td class="pass">PASS</td></tr>
+<tr><td class="tc">T12</td><td class="name">Save and load data</td><td>Save to tests/saved_state.txt, then Load</td><td>Saved / Loaded 6 vehicles, 4 pending and 5 dispatched requests</td><td>As expected</td><td class="pass">PASS</td></tr>
+<tr><td class="tc">T13</td><td class="name">Heap and leftist tree agree</td><td>Benchmark with 20,000 random requests</td><td>Both structures give identical, correct order</td><td>As expected</td><td class="pass">PASS</td></tr>
+</tbody></table></section>
+<section><h2>Table B. Boundary test cases</h2><table>
+<thead><tr><th>TC</th><th>Test case</th><th>Input</th><th>Expected result</th><th>Actual result</th><th>Status</th></tr></thead><tbody>
+<tr><td class="tc">T14</td><td class="name">Queue overflow</td><td>Capacity 3, register a 4th request</td><td>[OVERFLOW] Pending queue is full (3/3)</td><td>As expected</td><td class="pass">PASS</td></tr>
+<tr><td class="tc">T15</td><td class="name">Queue underflow</td><td>Dispatch with no pending requests</td><td>[UNDERFLOW] No pending requests – nothing to dispatch.</td><td>As expected</td><td class="pass">PASS</td></tr>
+<tr><td class="tc">T16</td><td class="name">Smallest capacity</td><td>Capacity 1: insert twice</td><td>1st insert OK, 2nd → OVERFLOW</td><td>As expected</td><td class="pass">PASS</td></tr>
+<tr><td class="tc">T17</td><td class="name">Grid limits</td><td>(0,0) and (100,100); then -1 or 101</td><td>Accepted; then [INVALID] … whole number from 0 to 100</td><td>As expected</td><td class="pass">PASS</td></tr>
+<tr><td class="tc">T18</td><td class="name">ID length limits</td><td>1-char and 15-char IDs; then 16-char ID</td><td>Accepted; then [INVALID] ID is too long (maximum 15 characters)</td><td>As expected</td><td class="pass">PASS</td></tr>
+<tr><td class="tc">T19</td><td class="name">Category limits</td><td>Category 1 and 11; then 0 and 12</td><td>Accepted; then [INVALID] … whole number from 1 to 11</td><td>As expected</td><td class="pass">PASS</td></tr>
+<tr><td class="tc">T20</td><td class="name">Aging boundary</td><td>LOW request waits 14 min / 15 min</td><td>Priority stays 1 / becomes 2</td><td>As expected</td><td class="pass">PASS</td></tr>
+<tr><td class="tc">T21</td><td class="name">Aging cap</td><td>LOW request waits 600 min</td><td>Capped at 4-SEVERE (never becomes CRITICAL)</td><td>As expected</td><td class="pass">PASS</td></tr>
+<tr><td class="tc">T22</td><td class="name">Fleet limit</td><td>Add vehicle number 51</td><td>Rejected – fleet full (maximum 50)</td><td>As expected</td><td class="pass">PASS</td></tr>
+<tr><td class="tc">T23</td><td class="name">Clock step limits</td><td>Advance clock 0 or 1441 minutes</td><td>[INVALID] … whole number from 1 to 1440</td><td>As expected</td><td class="pass">PASS</td></tr>
+</tbody></table></section>
+<section><h2>Table C. Invalid input and error-handling test cases</h2><table>
+<thead><tr><th>TC</th><th>Test case</th><th>Input</th><th>Expected result</th><th>Actual result</th><th>Status</th></tr></thead><tbody>
+<tr><td class="tc">T24</td><td class="name">Non-numeric choice</td><td>&quot;abc&quot;, &quot;2.5&quot;</td><td>[INVALID] message, menu shown again</td><td>As expected</td><td class="pass">PASS</td></tr>
+<tr><td class="tc">T25</td><td class="name">Menu option out of range</td><td>-1, 99</td><td>[INVALID] Option 99 does not exist. Choose 0-13.</td><td>As expected</td><td class="pass">PASS</td></tr>
+<tr><td class="tc">T26</td><td class="name">Empty / invalid request ID</td><td>&quot;&quot; and &quot;BAD ID!&quot;</td><td>ID must not be empty / ID may contain only letters, digits, &#x27;-&#x27; and &#x27;_&#x27;</td><td>As expected</td><td class="pass">PASS</td></tr>
+<tr><td class="tc">T27</td><td class="name">Duplicate request ID</td><td>&quot;ok1&quot; when &quot;OK1&quot; exists</td><td>[INVALID] Request ID &#x27;OK1&#x27; already exists (case-insensitive)</td><td>As expected</td><td class="pass">PASS</td></tr>
+<tr><td class="tc">T28</td><td class="name">Empty / bad location</td><td>&quot;   &quot; and &quot;Main | Street&quot;</td><td>Location must not be empty / may not contain the &#x27;|&#x27; character</td><td>As expected</td><td class="pass">PASS</td></tr>
+<tr><td class="tc">T29</td><td class="name">Very long input line</td><td>300+ characters</td><td>[INVALID] Input line too long. – no crash</td><td>As expected</td><td class="pass">PASS</td></tr>
+<tr><td class="tc">T30</td><td class="name">Duplicate vehicle ID</td><td>Add &quot;amb-1&quot; (AMB-1 exists)</td><td>[INVALID] Vehicle &#x27;AMB-1&#x27; already exists</td><td>As expected</td><td class="pass">PASS</td></tr>
+<tr><td class="tc">T31</td><td class="name">Load missing file</td><td>tests/no_such_file.txt</td><td>[ERROR] Cannot open … No such file or directory</td><td>As expected</td><td class="pass">PASS</td></tr>
+<tr><td class="tc">T32</td><td class="name">Load corrupt file</td><td>Data file containing category 42</td><td>[ERROR] Load failed at line 4: bad category. Existing data unchanged</td><td>As expected</td><td class="pass">PASS</td></tr>
+<tr><td class="tc">T33</td><td class="name">Invalid command-line capacity</td><td>./dispatch 0 and ./dispatch xyz</td><td>Usage message shown; program exits with code 1</td><td>As expected</td><td class="pass">PASS</td></tr>
+<tr><td class="tc">T34</td><td class="name">No input (end of file)</td><td>./dispatch &lt; /dev/null</td><td>No input. Exiting. – clean exit, no crash</td><td>As expected</td><td class="pass">PASS</td></tr>
+</tbody></table></section>
+<section><h2>Summary</h2><table class="summary">
+<thead><tr><th>Category</th><th>Test cases</th><th>Passed</th><th>Failed</th></tr></thead><tbody>
+<tr><td>A. Normal / functional</td><td>13</td><td>13</td><td>0</td></tr>
+<tr><td>B. Boundary</td><td>10</td><td>10</td><td>0</td></tr>
+<tr><td>C. Invalid input / errors</td><td>11</td><td>11</td><td>0</td></tr>
+<tr class="total"><td>Total</td><td>34</td><td>34</td><td>0</td></tr>
+</tbody></table>
+<p class="note">These test cases summarise 150 automated unit checks (tests/test_pq.c) and 6 scripted
+system runs (tests/run_sessions.sh), all of which passed with both the binary heap and the leftist tree.</p></section>
+</body></html>

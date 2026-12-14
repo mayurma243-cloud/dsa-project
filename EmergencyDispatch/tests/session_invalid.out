@@ -1,0 +1,697 @@
+
+Select priority structure:
+  1. Binary heap priority queue (recommended)
+  2. Leftist tree
+Choice: [INVALID] Please enter 1 or 2.
+
+Select priority structure:
+  1. Binary heap priority queue (recommended)
+  2. Leftist tree
+Choice: [INVALID] Please enter 1 or 2.
+
+Select priority structure:
+  1. Binary heap priority queue (recommended)
+  2. Leftist tree
+Choice: [OK] Using Binary heap priority queue, capacity 100. Default fleet of 6 vehicles on duty.
+
+================================================================
+   EMERGENCY VEHICLE DISPATCH - CITY CONTROL CENTRE
+   Time D1 08:00 | Binary heap | Pending 0/100 | Fleet 6
+================================================================
+   1. Register new emergency request
+   2. Dispatch highest-priority request
+   3. View next request (peek)
+   4. Display pending requests
+   5. Display dispatch history
+   6. Display vehicle fleet
+   7. Add vehicle to fleet
+   8. Advance simulation clock
+   9. Save data to file
+  10. Load data from file
+  11. Show severity scale and rules
+  12. Compare heap vs leftist tree (benchmark)
+  13. Load sample requests
+   0. Exit
+Enter choice: [INVALID] Option -1 does not exist. Choose 0-13.
+
+================================================================
+   EMERGENCY VEHICLE DISPATCH - CITY CONTROL CENTRE
+   Time D1 08:00 | Binary heap | Pending 0/100 | Fleet 6
+================================================================
+   1. Register new emergency request
+   2. Dispatch highest-priority request
+   3. View next request (peek)
+   4. Display pending requests
+   5. Display dispatch history
+   6. Display vehicle fleet
+   7. Add vehicle to fleet
+   8. Advance simulation clock
+   9. Save data to file
+  10. Load data from file
+  11. Show severity scale and rules
+  12. Compare heap vs leftist tree (benchmark)
+  13. Load sample requests
+   0. Exit
+Enter choice: [INVALID] Option 99 does not exist. Choose 0-13.
+
+================================================================
+   EMERGENCY VEHICLE DISPATCH - CITY CONTROL CENTRE
+   Time D1 08:00 | Binary heap | Pending 0/100 | Fleet 6
+================================================================
+   1. Register new emergency request
+   2. Dispatch highest-priority request
+   3. View next request (peek)
+   4. Display pending requests
+   5. Display dispatch history
+   6. Display vehicle fleet
+   7. Add vehicle to fleet
+   8. Advance simulation clock
+   9. Save data to file
+  10. Load data from file
+  11. Show severity scale and rules
+  12. Compare heap vs leftist tree (benchmark)
+  13. Load sample requests
+   0. Exit
+Enter choice: [INVALID] Enter a number from the menu.
+
+================================================================
+   EMERGENCY VEHICLE DISPATCH - CITY CONTROL CENTRE
+   Time D1 08:00 | Binary heap | Pending 0/100 | Fleet 6
+================================================================
+   1. Register new emergency request
+   2. Dispatch highest-priority request
+   3. View next request (peek)
+   4. Display pending requests
+   5. Display dispatch history
+   6. Display vehicle fleet
+   7. Add vehicle to fleet
+   8. Advance simulation clock
+   9. Save data to file
+  10. Load data from file
+  11. Show severity scale and rules
+  12. Compare heap vs leftist tree (benchmark)
+  13. Load sample requests
+   0. Exit
+Enter choice: 
+--- Register new emergency request ---
+Request ID (1-15 chars: letters, digits, '-', '_'): [INVALID] ID must not be empty.
+
+================================================================
+   EMERGENCY VEHICLE DISPATCH - CITY CONTROL CENTRE
+   Time D1 08:00 | Binary heap | Pending 0/100 | Fleet 6
+================================================================
+   1. Register new emergency request
+   2. Dispatch highest-priority request
+   3. View next request (peek)
+   4. Display pending requests
+   5. Display dispatch history
+   6. Display vehicle fleet
+   7. Add vehicle to fleet
+   8. Advance simulation clock
+   9. Save data to file
+  10. Load data from file
+  11. Show severity scale and rules
+  12. Compare heap vs leftist tree (benchmark)
+  13. Load sample requests
+   0. Exit
+Enter choice: 
+--- Register new emergency request ---
+Request ID (1-15 chars: letters, digits, '-', '_'): [INVALID] ID may contain only letters, digits, '-' and '_'.
+
+================================================================
+   EMERGENCY VEHICLE DISPATCH - CITY CONTROL CENTRE
+   Time D1 08:00 | Binary heap | Pending 0/100 | Fleet 6
+================================================================
+   1. Register new emergency request
+   2. Dispatch highest-priority request
+   3. View next request (peek)
+   4. Display pending requests
+   5. Display dispatch history
+   6. Display vehicle fleet
+   7. Add vehicle to fleet
+   8. Advance simulation clock
+   9. Save data to file
+  10. Load data from file
+  11. Show severity scale and rules
+  12. Compare heap vs leftist tree (benchmark)
+  13. Load sample requests
+   0. Exit
+Enter choice: 
+--- Register new emergency request ---
+Request ID (1-15 chars: letters, digits, '-', '_'): [INVALID] ID is too long (maximum 15 characters).
+
+================================================================
+   EMERGENCY VEHICLE DISPATCH - CITY CONTROL CENTRE
+   Time D1 08:00 | Binary heap | Pending 0/100 | Fleet 6
+================================================================
+   1. Register new emergency request
+   2. Dispatch highest-priority request
+   3. View next request (peek)
+   4. Display pending requests
+   5. Display dispatch history
+   6. Display vehicle fleet
+   7. Add vehicle to fleet
+   8. Advance simulation clock
+   9. Save data to file
+  10. Load data from file
+  11. Show severity scale and rules
+  12. Compare heap vs leftist tree (benchmark)
+  13. Load sample requests
+   0. Exit
+Enter choice: 
+--- Register new emergency request ---
+Request ID (1-15 chars: letters, digits, '-', '_'): Location (1-63 chars): [INVALID] Location must not be empty.
+
+================================================================
+   EMERGENCY VEHICLE DISPATCH - CITY CONTROL CENTRE
+   Time D1 08:00 | Binary heap | Pending 0/100 | Fleet 6
+================================================================
+   1. Register new emergency request
+   2. Dispatch highest-priority request
+   3. View next request (peek)
+   4. Display pending requests
+   5. Display dispatch history
+   6. Display vehicle fleet
+   7. Add vehicle to fleet
+   8. Advance simulation clock
+   9. Save data to file
+  10. Load data from file
+  11. Show severity scale and rules
+  12. Compare heap vs leftist tree (benchmark)
+  13. Load sample requests
+   0. Exit
+Enter choice: 
+--- Register new emergency request ---
+Request ID (1-15 chars: letters, digits, '-', '_'): Location (1-63 chars): [INVALID] Location may not contain the '|' character.
+
+================================================================
+   EMERGENCY VEHICLE DISPATCH - CITY CONTROL CENTRE
+   Time D1 08:00 | Binary heap | Pending 0/100 | Fleet 6
+================================================================
+   1. Register new emergency request
+   2. Dispatch highest-priority request
+   3. View next request (peek)
+   4. Display pending requests
+   5. Display dispatch history
+   6. Display vehicle fleet
+   7. Add vehicle to fleet
+   8. Advance simulation clock
+   9. Save data to file
+  10. Load data from file
+  11. Show severity scale and rules
+  12. Compare heap vs leftist tree (benchmark)
+  13. Load sample requests
+   0. Exit
+Enter choice: 
+--- Register new emergency request ---
+Request ID (1-15 chars: letters, digits, '-', '_'): Location (1-63 chars): Grid X coordinate (0-100 km): [INVALID] Please enter a whole number from 0 to 100.
+
+================================================================
+   EMERGENCY VEHICLE DISPATCH - CITY CONTROL CENTRE
+   Time D1 08:00 | Binary heap | Pending 0/100 | Fleet 6
+================================================================
+   1. Register new emergency request
+   2. Dispatch highest-priority request
+   3. View next request (peek)
+   4. Display pending requests
+   5. Display dispatch history
+   6. Display vehicle fleet
+   7. Add vehicle to fleet
+   8. Advance simulation clock
+   9. Save data to file
+  10. Load data from file
+  11. Show severity scale and rules
+  12. Compare heap vs leftist tree (benchmark)
+  13. Load sample requests
+   0. Exit
+Enter choice: 
+--- Register new emergency request ---
+Request ID (1-15 chars: letters, digits, '-', '_'): Location (1-63 chars): Grid X coordinate (0-100 km): Grid Y coordinate (0-100 km): [INVALID] Please enter a whole number from 0 to 100.
+
+================================================================
+   EMERGENCY VEHICLE DISPATCH - CITY CONTROL CENTRE
+   Time D1 08:00 | Binary heap | Pending 0/100 | Fleet 6
+================================================================
+   1. Register new emergency request
+   2. Dispatch highest-priority request
+   3. View next request (peek)
+   4. Display pending requests
+   5. Display dispatch history
+   6. Display vehicle fleet
+   7. Add vehicle to fleet
+   8. Advance simulation clock
+   9. Save data to file
+  10. Load data from file
+  11. Show severity scale and rules
+  12. Compare heap vs leftist tree (benchmark)
+  13. Load sample requests
+   0. Exit
+Enter choice: 
+--- Register new emergency request ---
+Request ID (1-15 chars: letters, digits, '-', '_'): Location (1-63 chars): Grid X coordinate (0-100 km): Grid Y coordinate (0-100 km): [INVALID] Please enter a whole number from 0 to 100.
+
+================================================================
+   EMERGENCY VEHICLE DISPATCH - CITY CONTROL CENTRE
+   Time D1 08:00 | Binary heap | Pending 0/100 | Fleet 6
+================================================================
+   1. Register new emergency request
+   2. Dispatch highest-priority request
+   3. View next request (peek)
+   4. Display pending requests
+   5. Display dispatch history
+   6. Display vehicle fleet
+   7. Add vehicle to fleet
+   8. Advance simulation clock
+   9. Save data to file
+  10. Load data from file
+  11. Show severity scale and rules
+  12. Compare heap vs leftist tree (benchmark)
+  13. Load sample requests
+   0. Exit
+Enter choice: 
+--- Register new emergency request ---
+Request ID (1-15 chars: letters, digits, '-', '_'): Location (1-63 chars): Grid X coordinate (0-100 km): Grid Y coordinate (0-100 km):   Emergency categories:
+    1. Cardiac arrest / not breathing     [5-CRITICAL] needs Ambulance
+    2. Structure fire, persons trapped    [5-CRITICAL] needs Fire engine
+    3. Major road accident with injuries  [4-SEVERE  ] needs Ambulance
+    4. Hazardous material leak            [4-SEVERE  ] needs Fire engine
+    5. Severe bleeding / breathing diff.  [4-SEVERE  ] needs Ambulance
+    6. Building fire, nobody trapped      [3-SERIOUS ] needs Fire engine
+    7. Violent crime in progress          [3-SERIOUS ] needs Police car
+    8. Minor road accident, no injuries   [2-MODERATE] needs Police car
+    9. Small outdoor fire                 [2-MODERATE] needs Fire engine
+   10. Non-urgent medical / minor injury  [1-LOW     ] needs Ambulance
+   11. Animal rescue                      [1-LOW     ] needs Fire engine
+Emergency category number: [INVALID] Please enter a whole number from 1 to 11.
+
+================================================================
+   EMERGENCY VEHICLE DISPATCH - CITY CONTROL CENTRE
+   Time D1 08:00 | Binary heap | Pending 0/100 | Fleet 6
+================================================================
+   1. Register new emergency request
+   2. Dispatch highest-priority request
+   3. View next request (peek)
+   4. Display pending requests
+   5. Display dispatch history
+   6. Display vehicle fleet
+   7. Add vehicle to fleet
+   8. Advance simulation clock
+   9. Save data to file
+  10. Load data from file
+  11. Show severity scale and rules
+  12. Compare heap vs leftist tree (benchmark)
+  13. Load sample requests
+   0. Exit
+Enter choice: 
+--- Register new emergency request ---
+Request ID (1-15 chars: letters, digits, '-', '_'): Location (1-63 chars): Grid X coordinate (0-100 km): Grid Y coordinate (0-100 km):   Emergency categories:
+    1. Cardiac arrest / not breathing     [5-CRITICAL] needs Ambulance
+    2. Structure fire, persons trapped    [5-CRITICAL] needs Fire engine
+    3. Major road accident with injuries  [4-SEVERE  ] needs Ambulance
+    4. Hazardous material leak            [4-SEVERE  ] needs Fire engine
+    5. Severe bleeding / breathing diff.  [4-SEVERE  ] needs Ambulance
+    6. Building fire, nobody trapped      [3-SERIOUS ] needs Fire engine
+    7. Violent crime in progress          [3-SERIOUS ] needs Police car
+    8. Minor road accident, no injuries   [2-MODERATE] needs Police car
+    9. Small outdoor fire                 [2-MODERATE] needs Fire engine
+   10. Non-urgent medical / minor injury  [1-LOW     ] needs Ambulance
+   11. Animal rescue                      [1-LOW     ] needs Fire engine
+Emergency category number: [INVALID] Please enter a whole number from 1 to 11.
+
+================================================================
+   EMERGENCY VEHICLE DISPATCH - CITY CONTROL CENTRE
+   Time D1 08:00 | Binary heap | Pending 0/100 | Fleet 6
+================================================================
+   1. Register new emergency request
+   2. Dispatch highest-priority request
+   3. View next request (peek)
+   4. Display pending requests
+   5. Display dispatch history
+   6. Display vehicle fleet
+   7. Add vehicle to fleet
+   8. Advance simulation clock
+   9. Save data to file
+  10. Load data from file
+  11. Show severity scale and rules
+  12. Compare heap vs leftist tree (benchmark)
+  13. Load sample requests
+   0. Exit
+Enter choice: 
+--- Register new emergency request ---
+Request ID (1-15 chars: letters, digits, '-', '_'): Location (1-63 chars): Grid X coordinate (0-100 km): Grid Y coordinate (0-100 km):   Emergency categories:
+    1. Cardiac arrest / not breathing     [5-CRITICAL] needs Ambulance
+    2. Structure fire, persons trapped    [5-CRITICAL] needs Fire engine
+    3. Major road accident with injuries  [4-SEVERE  ] needs Ambulance
+    4. Hazardous material leak            [4-SEVERE  ] needs Fire engine
+    5. Severe bleeding / breathing diff.  [4-SEVERE  ] needs Ambulance
+    6. Building fire, nobody trapped      [3-SERIOUS ] needs Fire engine
+    7. Violent crime in progress          [3-SERIOUS ] needs Police car
+    8. Minor road accident, no injuries   [2-MODERATE] needs Police car
+    9. Small outdoor fire                 [2-MODERATE] needs Fire engine
+   10. Non-urgent medical / minor injury  [1-LOW     ] needs Ambulance
+   11. Animal rescue                      [1-LOW     ] needs Fire engine
+Emergency category number: [OK] Request queued (1/100 pending).
+  Assigned priority:
+    Request ID : OK1
+    Location   : Main Street  (grid 10,10)
+    Category   : Major road accident with injuries
+    Priority   : 4-SEVERE
+    Needs      : Ambulance
+    Received   : D1 08:00  (arrival #1)
+    Free Ambulance units right now: 2
+
+================================================================
+   EMERGENCY VEHICLE DISPATCH - CITY CONTROL CENTRE
+   Time D1 08:00 | Binary heap | Pending 1/100 | Fleet 6
+================================================================
+   1. Register new emergency request
+   2. Dispatch highest-priority request
+   3. View next request (peek)
+   4. Display pending requests
+   5. Display dispatch history
+   6. Display vehicle fleet
+   7. Add vehicle to fleet
+   8. Advance simulation clock
+   9. Save data to file
+  10. Load data from file
+  11. Show severity scale and rules
+  12. Compare heap vs leftist tree (benchmark)
+  13. Load sample requests
+   0. Exit
+Enter choice: 
+--- Register new emergency request ---
+Request ID (1-15 chars: letters, digits, '-', '_'): [INVALID] Request ID 'OK1' already exists. IDs must be unique.
+
+================================================================
+   EMERGENCY VEHICLE DISPATCH - CITY CONTROL CENTRE
+   Time D1 08:00 | Binary heap | Pending 1/100 | Fleet 6
+================================================================
+   1. Register new emergency request
+   2. Dispatch highest-priority request
+   3. View next request (peek)
+   4. Display pending requests
+   5. Display dispatch history
+   6. Display vehicle fleet
+   7. Add vehicle to fleet
+   8. Advance simulation clock
+   9. Save data to file
+  10. Load data from file
+  11. Show severity scale and rules
+  12. Compare heap vs leftist tree (benchmark)
+  13. Load sample requests
+   0. Exit
+Enter choice: 
+--- Register new emergency request ---
+Request ID (1-15 chars: letters, digits, '-', '_'): [INVALID] Input line too long.
+
+================================================================
+   EMERGENCY VEHICLE DISPATCH - CITY CONTROL CENTRE
+   Time D1 08:00 | Binary heap | Pending 1/100 | Fleet 6
+================================================================
+   1. Register new emergency request
+   2. Dispatch highest-priority request
+   3. View next request (peek)
+   4. Display pending requests
+   5. Display dispatch history
+   6. Display vehicle fleet
+   7. Add vehicle to fleet
+   8. Advance simulation clock
+   9. Save data to file
+  10. Load data from file
+  11. Show severity scale and rules
+  12. Compare heap vs leftist tree (benchmark)
+  13. Load sample requests
+   0. Exit
+Enter choice: 
+--- Add vehicle to fleet ---
+Vehicle ID (e.g. AMB-3): [INVALID] Vehicle 'AMB-1' already exists. Vehicle IDs must be unique.
+
+================================================================
+   EMERGENCY VEHICLE DISPATCH - CITY CONTROL CENTRE
+   Time D1 08:00 | Binary heap | Pending 1/100 | Fleet 6
+================================================================
+   1. Register new emergency request
+   2. Dispatch highest-priority request
+   3. View next request (peek)
+   4. Display pending requests
+   5. Display dispatch history
+   6. Display vehicle fleet
+   7. Add vehicle to fleet
+   8. Advance simulation clock
+   9. Save data to file
+  10. Load data from file
+  11. Show severity scale and rules
+  12. Compare heap vs leftist tree (benchmark)
+  13. Load sample requests
+   0. Exit
+Enter choice: 
+--- Add vehicle to fleet ---
+Vehicle ID (e.g. AMB-3):   Vehicle types: 1. Ambulance   2. Fire engine   3. Police car
+Type: [INVALID] Please enter a whole number from 1 to 3.
+
+================================================================
+   EMERGENCY VEHICLE DISPATCH - CITY CONTROL CENTRE
+   Time D1 08:00 | Binary heap | Pending 1/100 | Fleet 6
+================================================================
+   1. Register new emergency request
+   2. Dispatch highest-priority request
+   3. View next request (peek)
+   4. Display pending requests
+   5. Display dispatch history
+   6. Display vehicle fleet
+   7. Add vehicle to fleet
+   8. Advance simulation clock
+   9. Save data to file
+  10. Load data from file
+  11. Show severity scale and rules
+  12. Compare heap vs leftist tree (benchmark)
+  13. Load sample requests
+   0. Exit
+Enter choice: 
+--- Add vehicle to fleet ---
+Vehicle ID (e.g. AMB-3):   Vehicle types: 1. Ambulance   2. Fire engine   3. Police car
+Type: Station X coordinate (0-100 km): [INVALID] Please enter a whole number from 0 to 100.
+
+================================================================
+   EMERGENCY VEHICLE DISPATCH - CITY CONTROL CENTRE
+   Time D1 08:00 | Binary heap | Pending 1/100 | Fleet 6
+================================================================
+   1. Register new emergency request
+   2. Dispatch highest-priority request
+   3. View next request (peek)
+   4. Display pending requests
+   5. Display dispatch history
+   6. Display vehicle fleet
+   7. Add vehicle to fleet
+   8. Advance simulation clock
+   9. Save data to file
+  10. Load data from file
+  11. Show severity scale and rules
+  12. Compare heap vs leftist tree (benchmark)
+  13. Load sample requests
+   0. Exit
+Enter choice: 
+--- Add vehicle to fleet ---
+Vehicle ID (e.g. AMB-3):   Vehicle types: 1. Ambulance   2. Fire engine   3. Police car
+Type: Station X coordinate (0-100 km): Station Y coordinate (0-100 km): [OK] NEW-1 (Ambulance) added at (50,50). Fleet: 7/50
+
+================================================================
+   EMERGENCY VEHICLE DISPATCH - CITY CONTROL CENTRE
+   Time D1 08:00 | Binary heap | Pending 1/100 | Fleet 7
+================================================================
+   1. Register new emergency request
+   2. Dispatch highest-priority request
+   3. View next request (peek)
+   4. Display pending requests
+   5. Display dispatch history
+   6. Display vehicle fleet
+   7. Add vehicle to fleet
+   8. Advance simulation clock
+   9. Save data to file
+  10. Load data from file
+  11. Show severity scale and rules
+  12. Compare heap vs leftist tree (benchmark)
+  13. Load sample requests
+   0. Exit
+Enter choice: 
+------------------ VEHICLE FLEET (7/50) at D1 08:00 ------------------
+ID         Type         Status     Position   Current job
+AMB-1      Ambulance    AVAILABLE  (20,20)    -
+AMB-2      Ambulance    AVAILABLE  (75,70)    -
+FIRE-1     Fire engine  AVAILABLE  (50,50)    -
+FIRE-2     Fire engine  AVAILABLE  (15,80)    -
+POL-1      Police car   AVAILABLE  (70,25)    -
+POL-2      Police car   AVAILABLE  (35,40)    -
+NEW-1      Ambulance    AVAILABLE  (50,50)    -
+Available now: 3 ambulance(s), 2 fire engine(s), 2 police car(s)
+
+================================================================
+   EMERGENCY VEHICLE DISPATCH - CITY CONTROL CENTRE
+   Time D1 08:00 | Binary heap | Pending 1/100 | Fleet 7
+================================================================
+   1. Register new emergency request
+   2. Dispatch highest-priority request
+   3. View next request (peek)
+   4. Display pending requests
+   5. Display dispatch history
+   6. Display vehicle fleet
+   7. Add vehicle to fleet
+   8. Advance simulation clock
+   9. Save data to file
+  10. Load data from file
+  11. Show severity scale and rules
+  12. Compare heap vs leftist tree (benchmark)
+  13. Load sample requests
+   0. Exit
+Enter choice: 
+Current simulated time: D1 08:00
+Advance the clock by how many minutes (1-1440)? [INVALID] Please enter a whole number from 1 to 1440.
+
+================================================================
+   EMERGENCY VEHICLE DISPATCH - CITY CONTROL CENTRE
+   Time D1 08:00 | Binary heap | Pending 1/100 | Fleet 7
+================================================================
+   1. Register new emergency request
+   2. Dispatch highest-priority request
+   3. View next request (peek)
+   4. Display pending requests
+   5. Display dispatch history
+   6. Display vehicle fleet
+   7. Add vehicle to fleet
+   8. Advance simulation clock
+   9. Save data to file
+  10. Load data from file
+  11. Show severity scale and rules
+  12. Compare heap vs leftist tree (benchmark)
+  13. Load sample requests
+   0. Exit
+Enter choice: 
+Current simulated time: D1 08:00
+Advance the clock by how many minutes (1-1440)? [INVALID] Please enter a whole number from 1 to 1440.
+
+================================================================
+   EMERGENCY VEHICLE DISPATCH - CITY CONTROL CENTRE
+   Time D1 08:00 | Binary heap | Pending 1/100 | Fleet 7
+================================================================
+   1. Register new emergency request
+   2. Dispatch highest-priority request
+   3. View next request (peek)
+   4. Display pending requests
+   5. Display dispatch history
+   6. Display vehicle fleet
+   7. Add vehicle to fleet
+   8. Advance simulation clock
+   9. Save data to file
+  10. Load data from file
+  11. Show severity scale and rules
+  12. Compare heap vs leftist tree (benchmark)
+  13. Load sample requests
+   0. Exit
+Enter choice: 
+--- Load data ---
+File name [dispatch_data.txt]: [ERROR] Cannot open 'tests/no_such_file.txt': No such file or directory
+
+================================================================
+   EMERGENCY VEHICLE DISPATCH - CITY CONTROL CENTRE
+   Time D1 08:00 | Binary heap | Pending 1/100 | Fleet 7
+================================================================
+   1. Register new emergency request
+   2. Dispatch highest-priority request
+   3. View next request (peek)
+   4. Display pending requests
+   5. Display dispatch history
+   6. Display vehicle fleet
+   7. Add vehicle to fleet
+   8. Advance simulation clock
+   9. Save data to file
+  10. Load data from file
+  11. Show severity scale and rules
+  12. Compare heap vs leftist tree (benchmark)
+  13. Load sample requests
+   0. Exit
+Enter choice: 
+--- Load data ---
+File name [dispatch_data.txt]: [ERROR] Load failed at line 4: bad category.
+        Current data kept unchanged.
+
+================================================================
+   EMERGENCY VEHICLE DISPATCH - CITY CONTROL CENTRE
+   Time D1 08:00 | Binary heap | Pending 1/100 | Fleet 7
+================================================================
+   1. Register new emergency request
+   2. Dispatch highest-priority request
+   3. View next request (peek)
+   4. Display pending requests
+   5. Display dispatch history
+   6. Display vehicle fleet
+   7. Add vehicle to fleet
+   8. Advance simulation clock
+   9. Save data to file
+  10. Load data from file
+  11. Show severity scale and rules
+  12. Compare heap vs leftist tree (benchmark)
+  13. Load sample requests
+   0. Exit
+Enter choice: 
+------------------------ PENDING REQUESTS (1/100) in priority order at D1 08:00 ------------------------
+Rank ID           Priority             Needs        Category                           Location           (x,y)     Wait(min)
+1    OK1          4-SEVERE             Ambulance    Major road accident with injuries  Main Street        (10,10)   0
+
+================================================================
+   EMERGENCY VEHICLE DISPATCH - CITY CONTROL CENTRE
+   Time D1 08:00 | Binary heap | Pending 1/100 | Fleet 7
+================================================================
+   1. Register new emergency request
+   2. Dispatch highest-priority request
+   3. View next request (peek)
+   4. Display pending requests
+   5. Display dispatch history
+   6. Display vehicle fleet
+   7. Add vehicle to fleet
+   8. Advance simulation clock
+   9. Save data to file
+  10. Load data from file
+  11. Show severity scale and rules
+  12. Compare heap vs leftist tree (benchmark)
+  13. Load sample requests
+   0. Exit
+Enter choice: 
+================ PRIORITY QUEUE vs LEFTIST TREE ================
+Operation              Binary heap (array)  Leftist tree (nodes)
+Insert request         O(log n)             O(log n)            
+Dispatch (extract)     O(log n)             O(log n)            
+Peek next              O(1)                 O(1)                
+Merge two queues       O(n + m)             O(log n + log m)    
+Memory per request     record only          record + 2 ptrs + npl
+Allocation             few reallocs         1 malloc per request
+Cache locality         excellent            poor (pointer chasing)
+----------------------------------------------------------------
+Conclusion: a single city control centre only inserts and removes,
+so the binary-heap priority queue is the better default: simpler,
+less memory and faster in practice. A leftist tree is preferable
+when whole queues must be combined often (e.g. merging the backlog
+of a neighbouring district during an outage), because it merges in
+O(log n) instead of O(n).
+================================================================
+Number of random requests for benchmark (1-500000): [INVALID] Please enter a whole number from 1 to 500000.
+
+================================================================
+   EMERGENCY VEHICLE DISPATCH - CITY CONTROL CENTRE
+   Time D1 08:00 | Binary heap | Pending 1/100 | Fleet 7
+================================================================
+   1. Register new emergency request
+   2. Dispatch highest-priority request
+   3. View next request (peek)
+   4. Display pending requests
+   5. Display dispatch history
+   6. Display vehicle fleet
+   7. Add vehicle to fleet
+   8. Advance simulation clock
+   9. Save data to file
+  10. Load data from file
+  11. Show severity scale and rules
+  12. Compare heap vs leftist tree (benchmark)
+  13. Load sample requests
+   0. Exit
+Enter choice: Shutting down: 1 request(s) pending, 0 dispatched. (Unsaved changes are lost.)
+All memory released. Goodbye.
